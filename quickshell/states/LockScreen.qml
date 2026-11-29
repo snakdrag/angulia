@@ -17,13 +17,9 @@ Singleton {
 
     GlobalShortcut {
         name: "lock"
-        onCalled: _.lock()
+        onCalled: _.open = true
     }
 
-    function lock()
-    {
-        this.open = true
-    }
     function authenticate(password)
     {
         Services.Pam.authenticate(password)

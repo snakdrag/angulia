@@ -1,68 +1,63 @@
 import QtQuick
 import Quickshell
 import "../components"
+import "../services" as Services
 import "../states" as States
 
-ClippingRectangle {
+List {
+    id: _
 
-    property int space: (parent.space || 0)
-    property int iconSize: (parent.iconSize || 0)
-    property int cardWidth: (parent.cardWidth || 0)
-    property int cardHeight: (parent.cardHeight || 0)
-    property color textColor: (parent.textColor || "#ffffff")
-    property bool myMode: (parent.myMode || false)
-    readonly property int contentWidth: (_list.contentWidth)
-    readonly property int contentHeight: (_list.contentHeight)
+    property int space: (0)
+    property int iconSize: (0)
+    property int cardWidth: (0)
+    property int cardHeight: (0)
+    property real radius: (0)
+    property color textColor: (Datas.colors.on_surface)
+    property color cardColor: (Datas.colors.surface_container)
+    required property real rootX
+    required property real rootY
 
-    color: "transparent"
-    radius: parent.radius
+    interactive: false
 
-    List {
-        id: _list
+    model: ScriptModel { values: Services.SystemTray.items.values }
+    delegate: Item {
+        id: _card
 
-        interactive: false
-        myMode: _.myMode
+        required property var modelData
 
-        model: ScriptModel { values: States.SystemTray.items.values }
-        delegate: Item {
-            id: _card
+        implicitWidth: _.cardWidth
+        implicitHeight: _.cardHeight
 
-            required property var modelData
+        Button {
 
-            implicitWidth: _.cardWidth
-            implicitHeight: _.cardHeight
+            anchors.fill: parent
 
-            Button {
+            color: "transparent"
+            radius: _.radius
 
-                anchors.fill: parent
+            onLeftClicked: parent.modelData.activate()
+            onRightClicked: States.Popup.call(
+                _.rootX + _.space + parent.x + this.width / 2,
+                _.rootY + _.space + parent.y + this.height / 2,
+                parent.modelData.menu
+            )
+            onMiddleClicked: parent.modelData.secondaryActivate()
 
-                color: "transparent"
-                radius: _.radius
+            cover.color: _.textColor
 
-                onLeftClicked: parent.modelData.activate()
-                onRightClicked: States.Popup.call(
-                    _.x + _.space + parent.x + this.width / 2,
-                    _.y + _.space + parent.y + this.height / 2,
-                    parent.modelData.menu
-                )
-                onMiddleClicked: parent.modelData.secondaryActivate()
+            Image {
+                id: _image
 
-                cover.color: _.textColor
+                anchors.centerIn: parent
+                width: _.iconSize
+                height: _.iconSize
+                sourceSize.width: this.width
+                sourceSize.height: this.height
 
-                Image {
-                    id: _image
+                fillMode: Image.PreserveAspectFit
+                source: _card.modelData.icon
 
-                    anchors.centerIn: parent
-                    width: _.iconSize
-                    height: _.iconSize
-                    sourceSize.width: this.width
-                    sourceSize.height: this.height
-
-                    fillMode: Image.PreserveAspectFit
-                    source: _card.modelData.icon
-
-                    visible: this.status === Image.Ready && this.source != ""
-                }
+                visible: this.status === Image.Ready && this.source != ""
             }
         }
     }

@@ -12,7 +12,7 @@ Singleton {
 
     GlobalShortcut {
         name: "launcher"
-        onCalled: _.toggle()
+        onCalled: _.open = !_.open
     }
 
     property list<Command> commands: [
@@ -48,14 +48,6 @@ Singleton {
     function close()
     {
         this.open = false
-    }
-    function toggle()
-    {
-        if (this.open) this.close();
-        else
-        {
-            this.open = true
-        }
     }
     function search(text)
     {

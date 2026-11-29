@@ -2,6 +2,7 @@ import "../components"
 import "../widgets" as Widgets
 
 Panel {
+    id: _
 
     z: 1
     implicitWidth: this.sets.width
@@ -10,11 +11,27 @@ Panel {
     sets: Datas.settings.notifications
     show: _notifications.contentHeight > 0
 
-    Widgets.Notifications {
-        id: _notifications
+    ClippingRectangle {
 
-        x: 0; y: 0
         anchors.fill: parent
-        anchors.margins: parent.space
+        anchors.margins: _.space
+
+        radius: _.radius
+        color: _.backgroundColor
+
+        Widgets.Notifications {
+            id: _notifications
+
+            iconSize: _.iconSize
+
+            textColor: _.textColor
+            cardColor: _.cardColor
+
+            radius: _.radius
+
+            myMode: _.myMode
+            space: _.space
+            font: _.font
+        }
     }
 }

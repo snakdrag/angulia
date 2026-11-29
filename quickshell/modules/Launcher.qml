@@ -96,7 +96,7 @@ Panel {
                 font: _.font
                 text: _field.text
 
-                opacity: _.list === this ? 1: 0
+                show: _.list === this ? 1: 0
             }
 
             Widgets.Wallpapers {
@@ -114,7 +114,7 @@ Panel {
                 font: _.font
                 text: _field.text.slice(12)
 
-                opacity: _.list === this ? 1: 0
+                show: _.list === this ? 1: 0
             }
         }
     }

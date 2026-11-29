@@ -11,11 +11,31 @@ Panel {
     sets: Datas.settings.systemtray
     show: _systemtray.contentWidth > 0 || _systemtray.contentHeight > 0
 
-    Widgets.SystemTray {
-        id: _systemtray
+    ClippingRectangle {
 
-        x: 0; y: 0
         anchors.fill: parent
-        anchors.margins: parent.space
+        anchors.margins: _.space
+
+        radius: _.radius
+        color: _.backgroundColor
+
+        Widgets.SystemTray {
+            id: _systemtray
+
+            rootX: _.x
+            rootY: _.y
+
+            cardWidth: _.cardWidth
+            cardHeight: _.cardHeight
+            iconSize: _.iconSize
+
+            textColor: _.textColor
+            cardColor: _.cardColor
+
+            radius: _.radius
+
+            myMode: _.myMode
+            space: _.space
+        }
     }
 }
