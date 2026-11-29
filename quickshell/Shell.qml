@@ -21,18 +21,19 @@ Root {
     Layer {
         modules: _top
         layer: this.layers.Top
-        focus: States.WallpaperSwitcher.open || States.Launcher.open || States.Polkit.open
+        focus: States.Launcher.open || States.Polkit.open
         LayerModule {
             id: _top
 
             Modules.Close {
                 show: (
-                    States.WallpaperSwitcher.open ||
+                    States.NotificationHistory.open ||
                     States.Launcher.open ||
                     States.Polkit.open ||
                     States.Popup.open
                 )
             }
+            Modules.NotificationHistory {}
             Modules.Notifications {}
             Modules.Launcher {}
             Modules.Polkit {}

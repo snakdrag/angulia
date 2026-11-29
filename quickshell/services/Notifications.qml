@@ -14,11 +14,19 @@ Singleton {
 
     NotificationServer {
         id: _server
-        onNotification: notification => { notification.tracked = true; _.history = [..._.history, notification]; }
+        onNotification: notification => {
+        notification.tracked = true;
+        _.history = [..._.history, {
+        image: notification.image,
+        appIcon: notification.appIcon,
+        summary: notification.summary,
+        body: notification.body,
+        urgency: notification.urgency,
+        actions: notification.actions }]; }
     }
 
-    function remove(item)
+    function remove(index)
     {
-        this.history = this.history.filter(entry => entry !== item);
+        this.history = this.history.filter((_, i) => i !== index);
     }
 }

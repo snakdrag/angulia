@@ -17,6 +17,7 @@ local locked_repeating = { locked = true, repeating = true }
 
 binds.create(binds.angulia.lock, hl.dsp.global("angulia:lock"))
 binds.create(binds.angulia.launcher, hl.dsp.global("angulia:launcher"))
+binds.create(binds.angulia.notificationhistory, hl.dsp.global("angulia:notificationhistory"))
 
 -------------
 -- session --

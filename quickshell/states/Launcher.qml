@@ -24,7 +24,7 @@ Singleton {
     },
     Command {
         icon: "system-shutdown"
-        name: "Shutdown"
+        name: "Poweroff"
         comment: "Shutdown system"
         command: ["systemctl", "poweroff"]
     },

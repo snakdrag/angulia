@@ -19,6 +19,7 @@ MouseArea {
     onClicked: {
         States.Popup.close()
         States.Launcher.close()
+        States.NotificationHistory.close()
     }
 
     Region { id: _region; item: _ }

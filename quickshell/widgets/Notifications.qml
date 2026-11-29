@@ -29,7 +29,7 @@ List {
         Timer {
 
             running: true
-            interval: 3000
+            interval: 5000
             onTriggered: parent.modelData.dismiss()
         }
 

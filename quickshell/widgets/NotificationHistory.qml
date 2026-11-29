@@ -21,6 +21,7 @@ List {
         id: _card
 
         required property var modelData
+        required property int index
         readonly property bool haveAction: (this.modelData.actions.length > 0)
 
         implicitWidth: _main.width
@@ -152,7 +153,7 @@ List {
         }
         function close()
         {
-            Services.Notifications.remove(this.modelData)
+            Services.Notifications.remove(this.index)
         }
     }
 }
