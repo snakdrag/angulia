@@ -22,13 +22,13 @@ CustomRectangle {
         cursorShape: Qt.PointingHandCursor
         hoverEnabled: true
 
-        onEntered: parent.hovered = true
-        onExited: parent.hovered = false
         onClicked: mouse => {
         if (mouse.button === Qt.LeftButton) parent.leftClicked();
         if (mouse.button === Qt.RightButton) parent.rightClicked();
         if (mouse.button === Qt.MiddleButton) parent.middleClicked();
         parent.clicked()}
+        onEntered: parent.hovered = true
+        onExited: parent.hovered = false
     }
 
     Rectangle {

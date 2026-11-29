@@ -3,6 +3,7 @@ import Quickshell // for PanelWindow
 import Quickshell.Wayland // for WlrLayershell and BackgroundEffect
 
 PanelWindow {
+    id: _
 
     property bool focus: (false)
     property int layer: (this.layers.Bottom)
@@ -18,6 +19,7 @@ PanelWindow {
 
     exclusionMode: ExclusionMode.Ignore
     mask: Region { id: _region }
+    // BackgroundEffect.blurRegion: Region { item: _.modules }
     WlrLayershell.keyboardFocus: this.focus ? WlrKeyboardFocus.Exclusive: WlrKeyboardFocus.None
     WlrLayershell.layer: (
         this.layer === this.layers.Overlay ? WlrLayer.Overlay:

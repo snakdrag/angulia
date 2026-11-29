@@ -8,7 +8,7 @@ Root {
 
     modules: [..._edge.children, ..._overlay.children, ..._top.children, ..._bottom.children, ..._background.children, ]
 
-    component LayerModule: Item { anchors.fill: parent }
+    component LayerModule: Item { anchors.fill: parent; layer.enabled: true }
 
     Modules.LockScreen {}
     Layer {
@@ -16,7 +16,6 @@ Root {
         layer: this.layers.Overlay
         LayerModule {
             id: _overlay
-
         }
     }
     Layer {
@@ -34,7 +33,6 @@ Root {
                     States.Popup.open
                 )
             }
-            Modules.WallpaperSwitcher {}
             Modules.Notifications {}
             Modules.Launcher {}
             Modules.Polkit {}

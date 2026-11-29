@@ -117,41 +117,5 @@
     "inputAtTop": true,
     "inputHeight": 30,
     "exclusiveZoneIgnore": true
-  },
-  "commands": [
-    {
-      "icon": "system-reboot",
-      "name": "Reboot",
-      "command": [
-        "systemctl",
-        "reboot"
-      ]
-    },
-    {
-      "icon": "system-shutdown",
-      "name": "Poweroff",
-      "command": [
-        "systemctl",
-        "poweroff"
-      ]
-    },
-    {
-      "icon": "system-log-out",
-      "name": "Logout",
-      "command": [
-        "sh",
-        "-c",
-        "command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"
-      ]
-    },
-    {
-      "icon": "preferences-desktop-wallpaper",
-      "name": "Wallpaper switcher",
-      "command": [
-        "sh",
-        "-c",
-        "hyprctl dispatch 'hl.dsp.global(\"angulia:wallpaperswitcher\")'"
-      ]
-    }
-  ]
+  }
 }

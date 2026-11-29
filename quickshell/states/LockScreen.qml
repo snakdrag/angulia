@@ -1,5 +1,6 @@
 pragma Singleton
 import Quickshell // for Singleton
+import "../components"
 import "../services" as Services
 
 Singleton {

@@ -41,7 +41,6 @@ return {
     angulia = {
         launcher = "SUPER + A",
         lock = "SUPER + L",
-        wallpaperswitcher = "SUPER + S",
     },
     session = {
         logout = "SUPER + M",

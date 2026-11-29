@@ -2,11 +2,11 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Qt.labs.folderlistmodel
+import "../states" as States
 
 Singleton {
     id: _
 
-    property bool open: (false)
     property list<var> wallpapers: []
     property FolderListModel folderModel: FolderListModel {
         folder: Qt.resolvedUrl(_.wallpaperFile.replace("~", Quickshell.env("HOME")))
@@ -17,20 +17,6 @@ Singleton {
     }
     readonly property string wallpaperFile: ("~/Pictures/Wallpapers")
 
-    GlobalShortcut {
-        name: "wallpaperswitcher"
-        onCalled: _.toggle()
-    }
-
-    function toggle()
-    {
-        if (this.open) this.open = false;
-        else
-        {
-            Ipc.closeAll()
-            this.open = true
-        }
-    }
     function updateWallpapers()
     {
         this.wallpapers = []
@@ -47,6 +33,7 @@ Singleton {
                 Quickshell.execDetached(
                     ["sh", "-c", "~/.config/quickshell/angulia/script/wallpaper.sh \"$0\"", filePath]
                 )
+                States.Launcher.close();
             }})
         }
     }

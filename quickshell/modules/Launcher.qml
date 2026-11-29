@@ -2,15 +2,30 @@ import QtQuick
 import Quickshell
 import "../components"
 import "../states" as States
+import "../widgets" as Widgets
 
 Panel {
     id: _
 
+    readonly property List list: (
+        _field.text.toLowerCase().startsWith(">wallpapers ") ? _wallpapers:
+        _apps
+    )
+
+    GlobalShortcut {
+        name: "wallpapers"
+        onCalled: {
+            _field.text = ">wallpapers "
+        }
+    }
+
     z: 1
-    implicitWidth: Math.max(_list.contentWidth, this.cardWidth) + this.space * 2
+    implicitWidth: Math.max(this.list.contentWidth,
+    Math.max(this.cardWidth, this.list.currentItem ? this.list.currentItem.width: 0)) + this.space * 2
     implicitHeight: this.inputHeight + this.space * 2 + (
-        _list.contentWidth === 0 || _list.contentHeight === 0 ?
-        0: Math.max(_list.contentHeight, this.cardHeight) + this.space
+        this.list.contentWidth === 0 || this.list.contentHeight === 0 ?
+        0: Math.max(this.list.contentHeight,
+        Math.max(this.cardHeight, this.list.currentItem ? this.list.currentItem.height: 0)) + this.space
     )
 
     sets: Datas.settings.launcher
@@ -42,16 +57,16 @@ Panel {
             background.color: _.cardColor
             background.radius: _.radius
 
-            onTextChanged: Qt.callLater(() => {_list.currentIndex = 0})
-            Keys.onUpPressed: if (_list.count > 0) _list.currentIndex = Math.max(_list.currentIndex - 1, 0)
-            Keys.onDownPressed: if (_list.count > 0) _list.currentIndex = Math.min(_list.currentIndex + 1, _list.count - 1)
-            Keys.onLeftPressed: if (_list.count > 0) _list.currentIndex = Math.max(_list.currentIndex - 1, 0)
-            Keys.onRightPressed: if (_list.count > 0) _list.currentIndex = Math.min(_list.currentIndex + 1, _list.count - 1)
+            onTextChanged: Qt.callLater(() => {_.list.currentIndex = 0})
+            Keys.onUpPressed: _.list.decrementCurrentIndex()
+            Keys.onDownPressed: _.list.incrementCurrentIndex()
+            Keys.onLeftPressed: _.list.decrementCurrentIndex()
+            Keys.onRightPressed: _.list.incrementCurrentIndex()
             Keys.onReturnPressed: {
-                if (_list.count > 0) Quickshell.execDetached(_list.currentItem.modelData.command);
-                States.Ipc.closeAll()
+                if (_.list.count > 0) _.list.currentItem.modelData.execute();
+                if (_field.text[0] !== ">") States.Launcher.close();
             }
-            Keys.onEscapePressed: States.Ipc.closeAll()
+            Keys.onEscapePressed: States.Launcher.close()
         }
         ClippingRectangle {
 
@@ -64,59 +79,42 @@ Panel {
             radius: _.radius
             color: _.backgroundColor
 
-            List {
-                id: _list
+            Widgets.Apps {
+                id: _apps
 
-                spacing: _.space
+                cardWidth: _.cardWidth
+                cardHeight: _.cardHeight
+                iconSize: _.iconSize
+
+                textColor: _.textColor
+                cardColor: _.cardColor
+
+                radius: _.radius
+
                 myMode: _.myMode
+                space: _.space
+                font: _.font
+                text: _field.text
 
-                model: ScriptModel {
-                    values: States.Launcher.search(_field.text).sort((a, b) => a.name.localeCompare(b.name))
-                }
-                delegate: Item {
+                opacity: _.list === this ? 1: 0
+            }
 
-                    required property var modelData
-                    required property int index
+            Widgets.Wallpapers {
+                id: _wallpapers
 
-                    implicitWidth: _main.width
-                    implicitHeight: _main.height
+                cardWidth: Screen.width / 5
+                cardHeight: Screen.height / 5
 
-                    Card {
-                        id: _main
+                textColor: _.textColor
+                cardColor: _.cardColor
 
-                        implicitWidth: _.cardWidth
-                        implicitHeight: this.myMode ? _.cardHeight: Math.max(_.cardHeight, this.textHeight) + this.space * 2
+                radius: _.radius
 
-                        color: _.cardColor
-                        radius: _.radius
+                space: _.space
+                font: _.font
+                text: _field.text.slice(12)
 
-                        active: this.hovered || parent.index === _list.currentIndex
-                        myMode: _.myMode
-                        space: _.space
-
-                        cover.color: _.textColor
-
-                        image.width: _.iconSize
-                        image.height: _.iconSize
-                        image.source: Quickshell.iconPath(parent.modelData.icon, true)
-
-                        topText.font.family: _.font.family
-                        topText.font.pixelSize: _.font.pixelSize
-                        topText.font.bold: true
-                        topText.text: parent.modelData.name
-                        topText.color: _.textColor
-                        topText.maximumLineCount: 1
-
-                        bottomText.font.family: _.font.family
-                        bottomText.font.pixelSize: _.font.pixelSize
-                        bottomText.font.bold: false
-                        bottomText.text: parent.modelData.comment || ""
-                        bottomText.color: _.textColor
-                        bottomText.maximumLineCount: 1
-
-                        onClicked: { Quickshell.execDetached(parent.modelData.command); States.Ipc.closeAll() }
-                    }
-                }
+                opacity: _.list === this ? 1: 0
             }
         }
     }

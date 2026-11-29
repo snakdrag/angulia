@@ -3,7 +3,7 @@ import Quickshell
 import "../components"
 import "../states" as States
 
-Button {
+MouseArea {
     id: _
 
     property bool show: (false)
@@ -13,13 +13,12 @@ Button {
     implicitWidth: this.show ? parent.width: 0
     implicitHeight: this.show ? parent.height: 0
 
-    color: "transparent"
-
-    mouseArea.cursorShape: Qt.ArrowCursor
+    acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
+    cursorShape: Qt.ArrowCursor
 
     onClicked: {
         States.Popup.close()
-        States.Ipc.closeAll()
+        States.Launcher.close()
     }
 
     Region { id: _region; item: _ }

@@ -11,6 +11,21 @@ ListView {
     orientation: this.myMode ? ListView.Horizontal: ListView.Vertical
 
     displaced: Transition { CustomNumberAnimation { properties:"x, y" } }
-    add: Transition { CustomNumberAnimation { properties:"scale, opacity"; from: 0; to: 1 } }
-    remove: Transition { CustomNumberAnimation { properties:"scale, opacity"; from: 1; to: 0 } }
+    // add: Transition { CustomNumberAnimation { properties:"scale, opacity"; from: 0; to: 1 } }
+    // remove: Transition { CustomNumberAnimation { properties:"scale, opacity"; from: 1; to: 0 } }
+
+    MouseArea {
+
+        z: -1
+        anchors.fill: parent
+
+        onWheel: event => {
+        if (event.angleDelta.y > 0)
+            parent.decrementCurrentIndex();
+        else if (event.angleDelta.y < 0)
+            parent.incrementCurrentIndex();
+        }
+    }
+
+    Behavior on opacity { CustomNumberAnimation {} }
 }
