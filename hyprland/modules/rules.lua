@@ -68,8 +68,8 @@ hl.window_rule({
 })
 
 hl.layer_rule({
-    name = "blur-quickshell",
-    match = { namespace = "quickshell" },
+    name = "blur-angulia",
+    match = { namespace = "angulia.*" },
     blur = true,
     blur_popups = true,
     ignore_alpha = 0.5,

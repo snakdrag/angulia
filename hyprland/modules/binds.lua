@@ -23,9 +23,7 @@ binds.create(binds.angulia.notificationhistory, hl.dsp.global("angulia:notificat
 -- session --
 -------------
 
-local logoutCmd = "command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"
-
-binds.create(binds.session.logout, hl.dsp.exec_cmd(logoutCmd))
+binds.create(binds.session.logout, hl.dsp.exit())
 
 
 ------------

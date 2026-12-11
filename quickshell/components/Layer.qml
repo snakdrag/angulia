@@ -19,7 +19,7 @@ PanelWindow {
 
     exclusionMode: ExclusionMode.Ignore
     mask: Region { id: _region }
-    // BackgroundEffect.blurRegion: Region { item: _.modules }
+    BackgroundEffect.blurRegion: Region { item: _.contentItem }
     WlrLayershell.keyboardFocus: this.focus ? WlrKeyboardFocus.Exclusive: WlrKeyboardFocus.None
     WlrLayershell.layer: (
         this.layer === this.layers.Overlay ? WlrLayer.Overlay:
@@ -28,9 +28,9 @@ PanelWindow {
         WlrLayer.Background
     )
     WlrLayershell.namespace: "angulia-" + (
-        this.layer === this.layers.Overlay ? "overlay":
-        this.layer === this.layers.Top ? "top":
-        this.layer === this.layers.Bottom ? "bottom":
+        this.WlrLayershell.layer === WlrLayer.Overlay ? "overlay":
+        this.WlrLayershell.layer === WlrLayer.Top ? "top":
+        this.WlrLayershell.layer === WlrLayer.Bottom ? "bottom":
         this.layer === this.layers.Background ? "background":
         "unknown"
     )
@@ -40,8 +40,8 @@ PanelWindow {
     function setRegions()
     {
         _region.regions = [];
-        for (let i = 0; i < this.modules.children.length; i++) {
-            let module = this.modules.children[i];
+        for (let i = 0; i < this.contentItem.children.length; i++) {
+            let module = this.contentItem.children[i];
             if (module && module.region) _region.regions.push(module.region);
         }
     }
