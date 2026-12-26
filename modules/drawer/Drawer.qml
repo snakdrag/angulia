@@ -38,10 +38,10 @@ Item {
     ScreenEdge { customX: parent.width / 2; anchors.bottom: parent.bottom; }
 
     // for true screenEdge
-    ScreenEdge { anchors.top: parent.top; implicitWidth: parent.width + _.radius * 2; }
-    ScreenEdge { anchors.left: parent.left; implicitHeight: parent.height + _.radius * 2; }
-    ScreenEdge { anchors.right: parent.right; implicitHeight: parent.height + _.radius * 2; }
-    ScreenEdge { anchors.bottom: parent.bottom; implicitWidth: parent.width + _.radius * 2; }
+    ScreenEdge { anchors.top: parent.top; anchors.left: parent.left; anchors.right: parent.right; }
+    ScreenEdge { anchors.top: parent.top; anchors.left: parent.left; anchors.bottom: parent.bottom; }
+    ScreenEdge { anchors.top: parent.top; anchors.right: parent.right; anchors.bottom: parent.bottom; }
+    ScreenEdge { anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom; }
 
     Popup {}
 
