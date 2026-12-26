@@ -114,7 +114,7 @@ Singleton {
 
         blockLoading: true
 
-        path: Quickshell.env("HOME") + "/.config/quickshell/exist0/settings/colorschemes/" + _.colorscheme + ".json"
+        path: Quickshell.env("HOME") + "/.config/quickshell/angulia/settings/colorschemes/" + _.colorscheme + ".json"
 
         watchChanges: true
 

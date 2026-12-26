@@ -24,7 +24,7 @@ Singleton {
 
     FileView {
         id: _settings
-        path: Quickshell.env("HOME") + "/.config/quickshell/exist0/settings.json"
+        path: Quickshell.env("HOME") + "/.config/quickshell/angulia/settings.json"
         blockLoading: true
         watchChanges: true
         onFileChanged: this.reload()
