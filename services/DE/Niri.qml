@@ -3,19 +3,24 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import "../"
 
 Singleton {
     id: _
-
-    readonly property string niriSocket: (Quickshell.env("NIRI_SOCKET") ?? "")
-    readonly property list<string> command: ["niri", "msg", "--json", "event-stream"]
 
     property var focusedWorkspace: ({})
     property var workspaces: []
 
     readonly property int activeWorkspaceIndex: this.workspaces.findIndex(ws => ws.is_focused)
 
-    Process { command: _.command; running: true; stdout: SplitParser { onRead: data => { _.dealEvent(JSON.parse(data)); } } }
+    Process {
+
+        command: ["niri", "msg", "--json", "event-stream"]
+
+        running: DesktopEnvironment.isNiri
+
+        stdout: SplitParser { onRead: data => { _.dealEvent(JSON.parse(data)); } }
+    }
 
     function dealEvent(event: var): void
     {
@@ -25,12 +30,12 @@ Singleton {
             return Object.assign({}, ws, {
             activate: function() { Quickshell.execDetached(["niri", "msg", "action", "focus-workspace", String(target)]) }})
         }
-        function applyWorkspaces(list)
+        function applyWorkspaces(list): void
         {
             _.workspaces = list.slice().sort((a, b) => a.idx - b.idx).map(ws => attachActivate(ws));
             refreshFocused();
         }
-        function refreshFocused()
+        function refreshFocused(): void
         {
             let found = null
             for (let i = 0; i < workspaces.length; i++) {
