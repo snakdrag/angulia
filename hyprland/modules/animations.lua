@@ -2,9 +2,6 @@
 ---- LOOK AND FEEL ----
 -----------------------
 
-local theme = "angulia"
-local settings = require("~/.config/quickshell/" .. theme .. "/settings/settings")
-
 hl.config({
     animations = {
         enabled = true,

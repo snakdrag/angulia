@@ -2,20 +2,17 @@
 ---- LOOK AND FEEL ----
 -----------------------
 
-local theme = "angulia"
-local settings = require("~/.config/quickshell/" .. theme .. "/settings/settings")
-
 -- Refer to https://wiki.hypr.land/Configuring/Basics/Variables/
 hl.config({
     general = {
         gaps_in          = 5,
-        gaps_out         = 0,
+        gaps_out         = 15,
 
         border_size      = 2,
 
         col              = {
-            active_border   = settings.colors.primary,
-            inactive_border = settings.colors.outline,
+            active_border   = "#ffffff",
+            inactive_border = "#888888",
         },
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps

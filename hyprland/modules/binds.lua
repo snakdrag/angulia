@@ -15,9 +15,8 @@ local locked_repeating = { locked = true, repeating = true }
 -- angulia --
 -------------
 
-binds.create(binds.angulia.lock, hl.dsp.global("angulia:lock"))
-binds.create(binds.angulia.launcher, hl.dsp.global("angulia:launcher"))
-binds.create(binds.angulia.notificationhistory, hl.dsp.global("angulia:notificationhistory"))
+binds.create(binds.angulia.lock, hl.dsp.exec_cmd("qs ipc call lockscreen lock"))
+binds.create(binds.angulia.launcher, hl.dsp.exec_cmd("qs ipc call launcher toggle"))
 
 -------------
 -- session --

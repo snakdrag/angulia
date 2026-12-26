@@ -1,35 +1,32 @@
+pragma ComponentBehavior: Bound
 pragma Singleton
-import Quickshell // for Singleton and Quickshell.env
-import Quickshell.Io // for FileView and JSON.parse
-import "colors" // for Colors
+import QtQuick
+import Quickshell
+import Quickshell.Io
+import "../components/custom"
 
 Singleton {
-    readonly property var data: (JSON.parse(_angulia.text()))
+
+    readonly property var data: (JSON.parse(_settings.text()))
+    readonly property var colors: (Colors)
+    readonly property var font: (this.data.font)
+    property real opacity: (this.data.opacity)
+    property real radius: (this.data.radius)
+    property real space: (this.data.space)
+    property real edge: (this.data.edge)
+    // property string image: (this.data.wallpaper)
+    property string image: (this.colors.data.image)
+
+    Behavior on opacity { CustomNumberAnimation {} }
+    Behavior on radius { CustomNumberAnimation {} }
+    Behavior on space { CustomNumberAnimation {} }
+    Behavior on edge { CustomNumberAnimation {} }
 
     FileView {
-        id: _angulia
-        path: Quickshell.env("HOME") + "/.config/angulia/settings.json"
+        id: _settings
+        path: Quickshell.env("HOME") + "/.config/quickshell/exist0/settings.json"
         blockLoading: true
         watchChanges: true
         onFileChanged: this.reload()
     }
-
-    readonly property Colors colors: (Colors)
-
-    readonly property real radius: (this.data.radius)
-    readonly property int edge: (this.data.edge)
-
-    readonly property int float: (this.data.float)
-    readonly property int space: (this.data.space)
-
-    readonly property int gaps_out: (this.data.gaps_out)
-
-    readonly property var clock: (this.data.clock)
-    readonly property var popup: (this.data.popup)
-    readonly property var polkit: (this.data.polkit)
-    readonly property var launcher: (this.data.launcher)
-    readonly property var systemtray: (this.data.systemtray)
-    readonly property var activewindow: (this.data.activewindow)
-    readonly property var notifications: (this.data.notifications)
-    readonly property var wallpaperswitcher: (this.data.wallpaperswitcher)
 }

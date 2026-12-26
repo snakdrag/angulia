@@ -67,10 +67,10 @@ hl.window_rule({
     float = true,
 })
 
-hl.layer_rule({
-    name = "blur-angulia",
-    match = { namespace = "angulia.*" },
-    blur = true,
-    blur_popups = true,
-    ignore_alpha = 0.5,
-})
+-- hl.layer_rule({
+--     name = "blur",
+--     match = { namespace = ".*" },
+--     blur = true,
+--     blur_popups = true,
+--     ignore_alpha = 0.5,
+-- })

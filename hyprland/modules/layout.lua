@@ -2,12 +2,9 @@
 ---- LAYOUT ----
 ----------------
 
-local theme = "angulia"
-local settings = require("~/.config/quickshell/" .. theme .. "/settings/settings")
-
 hl.config({
     general = {
-        layout = settings.layout,
+        layout = "dwindle",
     }
 })
 
