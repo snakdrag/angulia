@@ -3,6 +3,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import "../"
 import "../components/custom"
 
 Singleton {
@@ -10,7 +11,7 @@ Singleton {
 
     readonly property bool isDark: (Qt.styleHints.colorScheme === Qt.ColorScheme.Dark)
     readonly property string mode: (this.isDark ? "dark": "light")
-    readonly property string colorscheme: ("matugen")
+    readonly property string colorscheme: (Settings.colorscheme)
 
     readonly property var data: (JSON.parse(_colors.text()))
     readonly property var colors: (this.data.colors)

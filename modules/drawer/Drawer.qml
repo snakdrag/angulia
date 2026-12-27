@@ -3,6 +3,7 @@ import QtQuick
 import QtQuick.Shapes
 import Quickshell
 import "../../components"
+import "../../components/custom"
 import "../../settings"
 import "../popup"
 
@@ -22,11 +23,17 @@ Item {
         regions: _.children.map(p => p?.region).filter(Boolean)
     }
 
+    Behavior on surfaceOpacity { CustomNumberAnimation {} }
+    Behavior on radius { CustomNumberAnimation { onRunningChanged: ExclusiveZones.set(); } }
+    Behavior on edge { CustomNumberAnimation { onRunningChanged: ExclusiveZones.set(); } }
+
     component ScreenEdge:
     Panel {
         anchors.margins: -_.radius
         implicitWidth: _.edge > 0 ? _.edge - this.anchors.margins: 0
         implicitHeight: _.edge > 0 ? _.edge - this.anchors.margins: 0
+        Behavior on width {}
+        Behavior on height {}
     }
 
     anchors.fill: parent

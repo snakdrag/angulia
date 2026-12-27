@@ -38,6 +38,19 @@ PathView {
     preferredHighlightEnd: 0.5
     highlightRangeMode: PathView.StrictlyEnforceRange
 
+    onCurrentIndexChanged: Qt.callLater(()=>{this.currentItem?.modelData?.execute();})
+
+    MouseArea {
+
+        z: -1
+        anchors.fill: parent
+
+        onWheel: event => {
+        if (event.angleDelta.y > 0) parent.decrementCurrentIndex();
+        else if (event.angleDelta.y < 0) parent.incrementCurrentIndex();
+        }
+    }
+
     delegate: Item {
 
         required property var modelData

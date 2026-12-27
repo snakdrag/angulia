@@ -16,7 +16,6 @@ Singleton {
     property real popupCustomX: (0)
     property real popupCustomY: (0)
     property bool lock: (false)
-    property string wallpaper: (Settings.image)
     readonly property var menuData: (_menu.children)
     readonly property bool keyboardFocus: (this.launcherShow || this.popupShow || Services.Polkit.isActive)
     readonly property bool inputLock: (Services.Pam.lock)
@@ -62,6 +61,7 @@ Singleton {
     }
     function close(): void
     {
+        this.menu = null;
         this.launcherShow = false;
         this.popupShow = false;
     }

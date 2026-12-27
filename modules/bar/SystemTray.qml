@@ -19,7 +19,7 @@ StyledListView {
 
     orientation: this.bar.orientation
 
-    values: Services.SystemTray.items.values
+    model: Services.SystemTray.items
 
     highlight: null
 

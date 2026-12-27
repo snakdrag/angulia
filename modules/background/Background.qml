@@ -1,10 +1,11 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import "../../components"
+import "../../services" as Services
 
 Panel {
 
-    property string wallpaper: (ShellState.wallpaper)
+    property string wallpaper: (Services.Wallpapers.currentWallpaper)
 
     anchors.fill: parent
 

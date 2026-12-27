@@ -84,7 +84,10 @@ binds.create(binds.workspace.focuses.normal, hl.dsp.workspace.toggle_special("ma
 binds.create(binds.workspace.moves.normal, hl.dsp.window.move({ workspace = "e+0" }))
 
 -- Scroll through existing workspaces with mainMod + scroll
-binds.create(binds.workspace.focuses.next, hl.dsp.focus({ workspace = "e+1" }))
+-- binds.create(binds.workspace.focuses.next, hl.dsp.focus({ workspace = "e+1" }))
+binds.create(binds.workspace.focuses.next, function()
+    hl.dispatch(hl.dsp.focus({ workspace = "e+1" }))
+end)
 binds.create(binds.workspace.focuses.last, hl.dsp.focus({ workspace = "e-1" }))
 binds.create(binds.workspace.moves.next, hl.dsp.window.move({ workspace = "+1" }))
 binds.create(binds.workspace.moves.last, hl.dsp.window.move({ workspace = "-1" }))

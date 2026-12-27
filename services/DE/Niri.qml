@@ -28,7 +28,7 @@ Singleton {
         {
             const target = (ws.name && ws.name.length > 0) ? ws.name : ws.idx
             return Object.assign({}, ws, {
-            activate: function() { Quickshell.execDetached(["niri", "msg", "action", "focus-workspace", String(target)]) }})
+            activate: function() { _.dispatch(["focus-workspace", String(target)]) }})
         }
         function applyWorkspaces(list): void
         {
@@ -60,9 +60,13 @@ Singleton {
         }
     }
 
+    function dispatch(requests: list<string>): void
+    {
+        Quickshell.execDetached(["niri", "msg", "action", ...requests]);
+    }
 
     function logout(): void
     {
-        Quickshell.execDetached(["sh", "-c", "niri msg action quit"]);
+        this.dispatch(["quit"]);
     }
 }

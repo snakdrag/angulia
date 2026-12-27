@@ -3,6 +3,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Qt.labs.folderlistmodel
+import "../settings"
 
 Singleton {
     id: _
@@ -16,6 +17,13 @@ Singleton {
         onStatusChanged: if (FolderListModel.Ready === status) _.updateWallpapers()
     }
     readonly property string wallpaperFile: ("~/Pictures/Wallpapers")
+    property string currentWallpaper: (Settings.image)
+
+    function changeWallpaper(wallpaper: string): void
+    {
+        this.currentWallpaper = wallpaper;
+        Quickshell.execDetached(["sh", "-c", "~/.config/quickshell/angulia/scripts/wallpaper.sh \"$0\"", wallpaper]);
+    }
 
     function updateWallpapers()
     {
@@ -25,13 +33,7 @@ Singleton {
             let filePath = this.folderModel.get(i, "filePath")
             let fileName = this.folderModel.get(i, "fileName")
 
-            this.wallpapers.push(
-            {
-                name: fileName,
-                path: filePath,
-                execute: function() {
-                Quickshell.execDetached(["sh", "-c", "~/.config/quickshell/angulia/scripts/wallpaper.sh \"$0\"", filePath])
-            }})
+            this.wallpapers.push({ name: fileName, path: filePath, execute: function() { _.changeWallpaper(filePath); } })
         }
     }
     function search(text)
