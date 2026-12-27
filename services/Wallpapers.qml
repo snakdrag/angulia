@@ -30,9 +30,7 @@ Singleton {
                 name: fileName,
                 path: filePath,
                 execute: function() {
-                Quickshell.execDetached(
-                    ["sh", "-c", "~/.config/quickshell/angulia/scripts/wallpaper.sh \"$0\"", filePath]
-                )
+                Quickshell.execDetached(["sh", "-c", "~/.config/quickshell/angulia/scripts/wallpaper.sh \"$0\"", filePath])
             }})
         }
     }

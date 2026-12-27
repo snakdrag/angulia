@@ -40,7 +40,7 @@ Singleton {
     // ObjectModel<HyprlandWorkspace>
     readonly property ObjectModel workspaces: (Hyprland.workspaces)
 
-    readonly property int activeWorkspaceIndex: this.workspaces.values.findIndex(ws => ws.active)
+    readonly property int activeWorkspaceIndex: this.workspaces.values.findIndex(ws => ws.active && ws.focused)
 
     signal rawEvent(event: HyprlandEvent)
 
