@@ -11,7 +11,7 @@ Panel {
 
     customX: parent.width / 2
     customY: parent.height
-    implicitWidth: this.space * 2 + 300
+    implicitWidth: this.space * 2 + 400
     implicitHeight: this.space * 3 + this.input.height + _card.height
 
     exclusiveZoneIgnore: false

@@ -63,7 +63,7 @@ Item {
                 fillColor: Qt.rgba(_.surfaceColor.r, _.surfaceColor.g, _.surfaceColor.b, _.surfaceOpacity)
 
                 strokeColor: _.outlineColor
-                strokeWidth: 2
+                strokeWidth: 1
 
                 joinStyle: ShapePath.MiterJoin
 
