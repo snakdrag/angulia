@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import "../../components"
+import "../../settings"
 import "../../services" as Services
 
 Panel {
@@ -31,4 +32,29 @@ Panel {
 
         source: parent.wallpaper
     }
+
+    // StyledListView {
+
+    //     anchors.fill: parent
+
+    //     model: [
+    //         Settings.colors.primary,
+    //         Settings.colors.secondary,
+    //         Settings.colors.tertiary,
+    //         Settings.colors.error,
+    //         Settings.colors.background,
+    //         Settings.colors.surface,
+    //         Settings.colors.outline,
+    //     ]
+
+    //     delegate: StyledRectangle {
+
+    //         required property var modelData
+
+    //         implicitWidth: 300
+    //         implicitHeight: 80
+
+    //         color: this.modelData
+    //     }
+    // }
 }

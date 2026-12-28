@@ -16,13 +16,14 @@ Singleton {
         sortField: FolderListModel.Name
         onStatusChanged: if (FolderListModel.Ready === status) _.updateWallpapers()
     }
-    readonly property string wallpaperFile: ("~/Pictures/Wallpapers")
-    property string currentWallpaper: (Settings.image)
+    readonly property string wallpaperFile: (Settings.wallpaperFile)
+    readonly property string currentWallpaper: (Settings.wallpaper)
 
     function changeWallpaper(wallpaper: string): void
     {
-        this.currentWallpaper = wallpaper;
-        Quickshell.execDetached(["sh", "-c", "~/.config/quickshell/angulia/scripts/wallpaper.sh \"$0\"", wallpaper]);
+        Settings.setWallpaper(wallpaper);
+        if (Settings.colorscheme === "matugen")
+            Quickshell.execDetached(["sh", "-c", "~/.config/quickshell/angulia/scripts/matugen.sh \"$0\"", wallpaper]);
     }
 
     function updateWallpapers()

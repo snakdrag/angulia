@@ -38,8 +38,6 @@ PathView {
     preferredHighlightEnd: 0.5
     highlightRangeMode: PathView.StrictlyEnforceRange
 
-    onCurrentIndexChanged: Qt.callLater(()=>{this.currentItem?.modelData?.execute();})
-
     MouseArea {
 
         z: -1
@@ -88,31 +86,20 @@ PathView {
     }
 
     path: Path {
+
         startY: _.height / 2
 
-        PathAttribute {
-            name: "z"
-            value: 0
-        }
-        PathLine {
-            x: _.width / 2
-            relativeY: 0
-        }
-        PathAttribute {
-            name: "z"
-            value: 1
-        }
-        PathLine {
-            x: _.width
-            relativeY: 0
-        }
+        PathAttribute { name: "z"; value: 0; }
+        PathLine { x: _.width / 2; relativeY: 0; }
+        PathAttribute { name: "z"; value: 1; }
+        PathLine { x: _.width; relativeY: 0; }
     }
 
     function setIndex(): void
     {
         Qt.callLater(
             () => {
-            const target = Math.max(this.values.findIndex(w => w.path === Settings.image) || 0, 0);
+            const target = Math.max(this.values.findIndex(w => w.path === Services.Wallpapers.currentWallpaper) || 0, 0);
             this.currentIndex = target;
             this.positionViewAtIndex(target, PathView.Center);
         })

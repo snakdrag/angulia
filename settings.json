@@ -1,11 +1,13 @@
 {
+    "colorscheme": "matugen",
+    "edge": 10,
     "font": {
         "family": "Inter",
         "pixelSize": 12
     },
-    "radius": 15,
     "opacity": 1,
+    "radius": 15,
     "space": 10,
-    "edge": 10,
-    "colorscheme": "matugen"
+    "wallpaper": "/home/snakdrag/Pictures/Wallpapers/37-3.png",
+    "wallpaperFile": "~/Pictures/Wallpapers"
 }

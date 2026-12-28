@@ -3,7 +3,6 @@ import QtQuick
 import QtQuick.Shapes
 import Quickshell
 import "../../components"
-import "../../components/custom"
 import "../../settings"
 import "../popup"
 
@@ -23,32 +22,22 @@ Item {
         regions: _.children.map(p => p?.region).filter(Boolean)
     }
 
-    Behavior on surfaceOpacity { CustomNumberAnimation {} }
-    Behavior on radius { CustomNumberAnimation { onRunningChanged: ExclusiveZones.set(); } }
-    Behavior on edge { CustomNumberAnimation { onRunningChanged: ExclusiveZones.set(); } }
+    anchors.fill: parent
 
     component ScreenEdge:
     Panel {
-        anchors.margins: -_.radius
-        implicitWidth: _.edge > 0 ? _.edge - this.anchors.margins: 0
-        implicitHeight: _.edge > 0 ? _.edge - this.anchors.margins: 0
-        Behavior on width {}
-        Behavior on height {}
+
+        customX: parent.width / 2
+        customY: parent.height / 2
+        anchors.margins: -1
+        implicitWidth: _.edge + 10
+        implicitHeight: _.edge + 10
     }
 
-    anchors.fill: parent
-
-    // for ExclusiveZones
-    ScreenEdge { customX: parent.width / 2; anchors.top: parent.top; }
-    ScreenEdge { customY: parent.height / 2; anchors.left: parent.left; }
-    ScreenEdge { customY: parent.height / 2; anchors.right: parent.right; }
-    ScreenEdge { customX: parent.width / 2; anchors.bottom: parent.bottom; }
-
-    // for true screenEdge
-    ScreenEdge { anchors.top: parent.top; anchors.left: parent.left; anchors.right: parent.right; }
-    ScreenEdge { anchors.top: parent.top; anchors.left: parent.left; anchors.bottom: parent.bottom; }
-    ScreenEdge { anchors.top: parent.top; anchors.right: parent.right; anchors.bottom: parent.bottom; }
-    ScreenEdge { anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom; }
+    ScreenEdge { anchors.top: parent.top; anchors.topMargin: -10; implicitWidth: parent.width; }
+    ScreenEdge { anchors.left: parent.left; anchors.leftMargin: -10; implicitHeight: parent.height; }
+    ScreenEdge { anchors.right: parent.right; anchors.rightMargin: -10; implicitHeight: parent.height; }
+    ScreenEdge { anchors.bottom: parent.bottom; anchors.bottomMargin: -10; implicitWidth: parent.width; }
 
     Popup {}
 
