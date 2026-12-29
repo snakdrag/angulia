@@ -36,10 +36,10 @@ StyledListView {
         }
         Button {
 
-            anchors.top: parent.top
-            anchors.left: parent.left
-            anchors.bottom: parent.bottom
+            customX: 0
+            customY: parent.height / 2
             implicitWidth: Math.min(parent.width, Math.max(_main.x - _.spacing, parent.width / 4))
+            implicitHeight: parent.height
 
             highlight.opacity: (
                 (this.containsMouse && _main.x - _.spacing >= parent.width / 4) ||
@@ -52,7 +52,8 @@ StyledListView {
 
             StyledText {
 
-                anchors.centerIn: parent
+                customX: parent.width / 2
+                customY: parent.height / 2
 
                 opacity: (_main.x - _.spacing - _card.width / 8) / _card.width * 8
 
@@ -61,10 +62,10 @@ StyledListView {
         }
         Button {
 
-            anchors.top: parent.top
-            anchors.right: parent.right
-            anchors.bottom: parent.bottom
+            customX: parent.width
+            customY: parent.height / 2
             implicitWidth: Math.min(parent.width, Math.max(-_main.x - _.spacing, parent.width / 4))
+            implicitHeight: parent.height
 
             highlight.opacity: (
                 (this.containsMouse && -_main.x - _.spacing >= parent.width / 4) ||
@@ -77,7 +78,8 @@ StyledListView {
 
             StyledText {
 
-                anchors.centerIn: parent
+                customX: parent.width / 2
+                customY: parent.height / 2
 
                 opacity: (-_main.x - _.spacing - _card.width / 8) / _card.width * 8
 

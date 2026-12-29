@@ -10,8 +10,8 @@ Panel {
     property real iconSize: (40)
 
     customX: parent.width / 2
-    customY: parent.height
-    implicitWidth: this.space * 2 + 400
+    customY: parent.height / 2
+    implicitWidth: this.space * 2 + Screen.width / 4
     implicitHeight: this.space * 3 + this.input.height + _card.height
 
     exclusiveZoneIgnore: false
@@ -28,9 +28,9 @@ Panel {
         StyledTextField {
             id: _searchbar
 
+            customX: parent.width / 2
             customY: parent.height
-            anchors.left: parent.left
-            anchors.right: parent.right
+            implicitWidth: parent.width
             implicitHeight: _.input.height
 
             echoMode: TextInput.Password
@@ -45,6 +45,7 @@ Panel {
         Button {
             id: _card
 
+            customX: parent.width / 2
             customY: 0
             implicitWidth: parent.width
             implicitHeight: Math.max(_image.height, _text.height) + _.space * 2
@@ -54,6 +55,7 @@ Panel {
             StyledImage {
                 id: _image
 
+                customX: 0
                 customY: parent.height / 2
                 implicitSize: _.iconSize
                 iconSource: Services.Polkit.iconName

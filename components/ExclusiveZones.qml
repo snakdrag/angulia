@@ -24,29 +24,28 @@ Singleton {
     ExclusiveZone { anchors.right: true; exclusiveZone: _.right; }
     ExclusiveZone { anchors.bottom: true; exclusiveZone: _.bottom; }
 
-    function set()
+    function set(): void
     {
-        Qt.callLater(
-            () => {
-            let _t = 0, _l = 0, _r = 0, _b = 0;
-            for (const m of this.modules)
+        Qt.callLater(() => { this.setExclusiveZones(); });
+    }
+
+    function setExclusiveZones(): void
+    {
+        let _t = 0, _l = 0, _r = 0, _b = 0;
+        for (const m of this.modules)
+        {
+            if (m && m.visible && m.exclusiveZoneIgnore)
             {
-                if (m && m.visible && m.exclusiveZoneIgnore)
-                {
-                    let mT = m.anchors.topMargin + m.height;
-                    let mL = m.anchors.leftMargin + m.width;
-                    let mR = m.anchors.rightMargin + m.width;
-                    let mB = m.anchors.bottomMargin + m.height;
-                    if (_t < mT && m.isTop) _t = mT;
-                    if (_l < mL && m.isLeft) _l = mL;
-                    if (_r < mR && m.isRight) _r = mR;
-                    if (_b < mB && m.isBottom) _b = mB;
-                }
+                const mT = m.anchors.topMargin + m.height;
+                const mL = m.anchors.leftMargin + m.width;
+                const mR = m.anchors.rightMargin + m.width;
+                const mB = m.anchors.bottomMargin + m.height;
+                if (_t < mT && m.isTop) _t = mT;
+                if (_l < mL && m.isLeft) _l = mL;
+                if (_r < mR && m.isRight) _r = mR;
+                if (_b < mB && m.isBottom) _b = mB;
             }
-            this.top = _t;
-            this.left = _l;
-            this.right = _r;
-            this.bottom = _b;
-        })
+        }
+        this.top = _t; this.left = _l; this.right = _r; this.bottom = _b;
     }
 }

@@ -24,8 +24,6 @@ CustomListView {
 
     spacing: this.space / 1.5
 
-    onCountChanged: this.currentIndex = 0;
-
     highlight: StyledRectangle {
 
         x: _.currentItem?.x ?? 0

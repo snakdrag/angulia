@@ -6,12 +6,14 @@ import "../../components"
 Panel {
 
     customX: parent.width / 2
+    customY: 0
     implicitWidth: 300
     implicitHeight: 60
 
     StyledText {
 
-        anchors.centerIn: parent
+        customX: parent.width / 2
+        customY: parent.height / 2
 
         font.bold: true
 

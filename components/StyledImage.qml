@@ -5,9 +5,7 @@ import "../settings"
 
 CustomImage {
 
-    property real space: (Settings.space)
-
-    anchors.margins: this.space
+    anchors.margins: Settings.space
 
     opacity: this.visible ? 1: 0
 

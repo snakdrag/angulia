@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Wayland
 
 PanelWindow {
+    id: _
 
     property bool keyboardFocus: (false)
     property int layer: (this.wlrLayer.Bottom)
@@ -24,7 +25,7 @@ PanelWindow {
 
     exclusionMode: ExclusionMode.Ignore
 
-    mask: Region { id: _region; }
+    mask: Region { regions: _.contentItem.children.map(m => m?.region).filter(Boolean); }
 
     WlrLayershell.keyboardFocus: this.keyboardFocus ? WlrKeyboardFocus.Exclusive: WlrKeyboardFocus.None
     WlrLayershell.layer: this.layer
@@ -35,11 +36,4 @@ PanelWindow {
         this.WlrLayershell.layer === WlrLayer.Background ? "background":
         "unknown"
     )
-
-    Component.onCompleted: {
-        for (const m of this.contentItem.children)
-        {
-            if (m?.region ?? false) _region.regions.push(m.region);
-        }
-    }
 }

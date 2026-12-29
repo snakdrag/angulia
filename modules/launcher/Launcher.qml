@@ -35,6 +35,7 @@ Panel {
         SearchBar {
             id: _searchbar
 
+            customX: parent.width / 2
             customY: parent.height
             implicitWidth: parent.width
             implicitHeight: _.input.height

@@ -27,17 +27,19 @@ Item {
     component ScreenEdge:
     Panel {
 
+        property real minusMargin: (-5)
+
         customX: parent.width / 2
         customY: parent.height / 2
-        anchors.margins: -1
-        implicitWidth: _.edge + 10
-        implicitHeight: _.edge + 10
+        anchors.margins: this.minusMargin * 2
+        implicitWidth: _.edge - this.minusMargin
+        implicitHeight: _.edge - this.minusMargin
     }
 
-    ScreenEdge { anchors.top: parent.top; anchors.topMargin: -10; implicitWidth: parent.width; }
-    ScreenEdge { anchors.left: parent.left; anchors.leftMargin: -10; implicitHeight: parent.height; }
-    ScreenEdge { anchors.right: parent.right; anchors.rightMargin: -10; implicitHeight: parent.height; }
-    ScreenEdge { anchors.bottom: parent.bottom; anchors.bottomMargin: -10; implicitWidth: parent.width; }
+    ScreenEdge { customY: 0; anchors.topMargin: this.minusMargin; implicitWidth: parent.width; }
+    ScreenEdge { customX: 0; anchors.leftMargin: this.minusMargin; implicitHeight: parent.height; }
+    ScreenEdge { customX: parent.width; anchors.rightMargin: this.minusMargin; implicitHeight: parent.height; }
+    ScreenEdge { customY: parent.height; anchors.bottomMargin: this.minusMargin; implicitWidth: parent.width; }
 
     Popup {}
 
@@ -49,9 +51,6 @@ Item {
 
         Shape {
 
-            implicitWidth: _.width
-            implicitHeight: _.height
-
             preferredRendererType: Shape.CurveRenderer
 
             ShapePath {
@@ -60,8 +59,6 @@ Item {
 
                 strokeColor: _.outlineColor
                 strokeWidth: 1
-
-                joinStyle: ShapePath.MiterJoin
 
                 PathSvg { path: _.buildSvg(_.children); }
             }
@@ -72,7 +69,7 @@ Item {
     {
         const grid = this.buildGrid(rects);
         if (!grid) return "";
-        return this.toSvgRounded(this.simplify(this.linkLoops(this.collectEdges(grid)), grid), _.radius);
+        return this.toSvgRounded(this.simplify(this.linkLoops(this.collectEdges(grid.filled)), grid), _.radius);
     }
     function buildGrid(rects: list<Item>): var
     {
@@ -114,10 +111,8 @@ Item {
         }
         return { xs, ys, filled }
     }
-    function collectEdges(grid: var): list<var>
+    function collectEdges(filled: list<var>): list<var>
     {
-        if (!grid) return [];
-        const filled = grid.filled;
         const edges = [];
 
         const isFilled = (c, r) => r >= 0 && r < filled.length && c >= 0 && c < filled[0].length && filled[r][c];
@@ -193,16 +188,12 @@ Item {
         }
         return result;
     }
-    function toSvg(corners: list<var>): string
-    {
-        return corners.map(pts => "M " + pts.map(p => p.x + " " + p.y).join(" L ") + " Z").join(" ");
-    }
     function toSvgRounded(corners: list<var>, radius: real): string
     {
-        const f = v => Math.round(v * 100) / 100;
         const parts = [];
 
-        for (const pts of corners) {
+        for (const pts of corners)
+        {
             const n = pts.length;
             const segs = [];
 
@@ -223,14 +214,14 @@ Item {
                 sweep: c.convex ? 1 : 0, });
             }
 
-            let d = "M " + f(segs[0].a[0]) + " " + f(segs[0].a[1]);
+            let d = "M " + segs[0].a[0] + " " + segs[0].a[1];
             for (let i = 0; i < n; i++)
             {
                 const s = segs[i];
-                if (i > 0) d += " L " + f(s.a[0]) + " " + f(s.a[1]);
+                if (i > 0) d += " L " + s.a[0] + " " + s.a[1];
                 d += s.r > 0 ?
-                " A " + f(s.r) + " " + f(s.r) + " 0 0 " + s.sweep + " " + f(s.b[0]) + " " + f(s.b[1]):
-                " L " + f(s.b[0]) + " " + f(s.b[1]);
+                " A " + s.r + " " + s.r + " 0 0 " + s.sweep + " " + s.b[0] + " " + s.b[1]:
+                " L " + s.b[0] + " " + s.b[1];
             }
             parts.push(d + " Z");
         }

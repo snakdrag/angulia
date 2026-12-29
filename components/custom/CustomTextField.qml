@@ -11,6 +11,4 @@ TextField {
     y: CustomPosition.countY(this.customY, this.height, parent?.height ?? 0, this.anchors)
 
     focus: true
-
-    HoverHandler { cursorShape: Qt.IBeamCursor; }
 }

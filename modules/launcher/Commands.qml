@@ -34,6 +34,8 @@ StyledListView {
 
     values: _.search(this.searchbar.text.slice(1))
 
+    onCountChanged: this.currentIndex = 0;
+
     delegate: Item {
 
         required property var modelData
@@ -76,7 +78,7 @@ StyledListView {
             }
             return true;
         }
-        return [...this.commands].filter(
+        return this.commands.filter(
             (entry) => {return isSubsequence(entry.name, text) || isSubsequence(entry.comment, text);}
         ).sort((a, b) => a.name.localeCompare(b.name));
     }

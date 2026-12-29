@@ -14,24 +14,7 @@ CustomItem {
         (this.bottomText.text === "" ? 0: this.bottomText.height)
     )
 
-    StyledText {
-        id: _toptext
-
-        customX: parent.width / 2
-        customY: 0
-        width: parent.width
-
-        font.bold: true
-
-        maximumLineCount: 1
-    }
-    StyledText {
-        id: _bottomtext
-
-        customX: parent.width / 2
-        customY: parent.height
-        width: parent.width
-
-        maximumLineCount: 1
-    }
+    component Text: StyledText { customX: parent.width / 2; width: parent.width; maximumLineCount: 1; }
+    Text { id: _toptext; customY: 0; font.bold: true; }
+    Text { id: _bottomtext; customY: parent.height; }
 }

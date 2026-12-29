@@ -16,8 +16,6 @@ StyledTextField {
 
         color: "transparent"
 
-        radius: parent.radius
-
         StyledText { anchors.centerIn: parent; color: _.color; text: "\uea6d" }
     }
 
@@ -34,7 +32,6 @@ StyledTextField {
         opacity: parent.text === "" ? 0: 1
 
         background.color: "transparent"
-        background.radius: parent.radius
 
         onClicked: parent.text = ""
 

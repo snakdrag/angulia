@@ -9,7 +9,6 @@ CustomItem {
 
     property real space: (Settings.space)
     property bool exclusiveZoneIgnore: (true)
-    readonly property Region region: (_region)
     readonly property bool _top: (this.y <= this.anchors.topMargin)
     readonly property bool _left: (this.x <= this.anchors.leftMargin)
     readonly property bool _right: ((this.x + this.width) >= parent.width - this.anchors.rightMargin)
@@ -18,6 +17,13 @@ CustomItem {
     readonly property bool isLeft: (!this._top && !this._bottom && this._left)
     readonly property bool isRight: (!this._top && !this._bottom && this._right)
     readonly property bool isBottom: (!this._left && !this._right && this._bottom)
+    readonly property Region region: Region {
+        x: _.x
+        y: _.y
+        width: _.width
+        height: _.height
+        radius: Settings.radius + _.space
+    }
 
     anchors.topMargin: this.exclusiveZoneIgnore ? this.anchors.margins: ExclusiveZones.top
     anchors.leftMargin: this.exclusiveZoneIgnore ? this.anchors.margins: ExclusiveZones.left
@@ -33,6 +39,4 @@ CustomItem {
 
     Behavior on width { CustomNumberAnimation { onRunningChanged: ExclusiveZones.set(); } }
     Behavior on height { CustomNumberAnimation { onRunningChanged: ExclusiveZones.set(); } }
-
-    Region { id: _region; x: _.x; y: _.y; width: _.width; height: _.height; radius: Settings.radius + _.space; }
 }

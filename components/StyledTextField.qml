@@ -4,14 +4,9 @@ import "custom"
 import "../settings"
 
 CustomTextField {
-    id: _
 
-    property real space: (Settings.space)
-    property real radius: (Settings.radius)
-    property color backgroundColor: (Settings.colors.surface_container)
-
-    leftPadding: this.space
-    rightPadding: this.space
+    leftPadding: Settings.space
+    rightPadding: Settings.space
 
     color: Settings.colors.on_surface
 
@@ -19,15 +14,7 @@ CustomTextField {
 
     verticalAlignment: TextInput.AlignVCenter
 
-    background: Rectangle {
-
-        z: -1
-        anchors.fill: parent
-
-        color: _.backgroundColor
-
-        radius: _.radius
-    }
+    background: Rectangle { z: -1; anchors.fill: parent; color: Settings.colors.surface_container; radius: Settings.radius; }
 
     StyledText {
 

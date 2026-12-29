@@ -17,6 +17,8 @@ StyledListView {
 
     values: Services.DesktopEntries.search(this.searchbar.text)
 
+    onCountChanged: this.currentIndex = 0;
+
     delegate: Item {
 
         required property var modelData
