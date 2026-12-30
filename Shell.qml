@@ -26,9 +26,7 @@ ShellRoot {
         Drawer {
             id: _drawer
 
-            WS {}
-            Tray {}
-            Clock {}
+            Bar {}
             Popup {}
             Polkit {}
             Launcher {}

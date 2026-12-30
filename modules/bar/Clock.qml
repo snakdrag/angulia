@@ -3,12 +3,15 @@ import QtQuick
 import Quickshell
 import "../../components"
 
-Panel {
+Button {
+    id: _
 
-    customX: parent.width / 2
-    customY: 0
+    required property Panel bar
+
     implicitWidth: 300
-    implicitHeight: 60
+    implicitHeight: 40
+
+    background.color: "transparent"
 
     StyledText {
 

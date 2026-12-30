@@ -11,7 +11,6 @@ Singleton {
 
     property bool launcherShow: (false)
     property bool popupShow: (false)
-    property var popupMenu: (null)
     property QtObject menu
     property real popupCustomX: (0)
     property real popupCustomY: (0)

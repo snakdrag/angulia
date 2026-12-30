@@ -54,8 +54,8 @@ StyledListView {
                 if (mouse.button === Qt.RightButton)
                 {
                     ShellState.popupCall(
-                        _.bar.x + parent.x + parent.width / 2 + _.space,
-                        _.bar.y + parent.y + parent.height / 2 + _.space,
+                        _.bar.x + _.x + parent.x + parent.width / 2 + _.space,
+                        _.bar.y + _.y + parent.y + parent.height / 2 + _.space,
                         parent.modelData.menu
                     );
                 }

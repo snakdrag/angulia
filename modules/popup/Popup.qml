@@ -16,8 +16,5 @@ Panel {
 
     visible: _menuData.count > 0 && ShellState.popupShow
 
-    Clip {
-
-        MenuData { id: _menuData; model: _.menu; }
-    }
+    Clip { MenuData { id: _menuData; model: _.menu; } }
 }

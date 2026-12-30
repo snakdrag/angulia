@@ -17,7 +17,7 @@ WlSessionLock {
         Background {}
         Drawer {
 
-            Clock {}
+            Bar {}
             Panel {
 
                 customX: parent.width / 2

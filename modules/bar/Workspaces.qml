@@ -37,12 +37,10 @@ StyledListView {
 
         function wheelAction(event: WheelEvent)
         {
-            if (event.angleDelta.y > 0) parent.decrementCurrentIndex();
-            else if (event.angleDelta.y < 0)
-            {
-                parent.incrementCurrentIndex();
-            }
-            Qt.callLater(() => { _.currentItem.modelData.activate(); })
+            if (event.angleDelta.y > 0) Qt.callLater(
+            () =>{parent.itemAtIndex(parent.currentIndex - 1).modelData.activate();});
+            if (event.angleDelta.y < 0) Qt.callLater(
+            () =>{parent.itemAtIndex(parent.currentIndex + 1).modelData.activate();});
         }
     }
 

@@ -27,8 +27,7 @@ Singleton {
         function attachActivate(ws)
         {
             const target = (ws.name && ws.name.length > 0) ? ws.name : ws.idx
-            return Object.assign({}, ws, {
-            activate: function() { _.dispatch(["focus-workspace", String(target)]) }})
+            return Object.assign({}, ws, { activate: function() { _.dispatch(["focus-workspace", String(target)]) } })
         }
         function applyWorkspaces(list): void
         {
