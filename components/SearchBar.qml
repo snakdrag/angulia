@@ -16,7 +16,7 @@ StyledTextField {
 
         color: "transparent"
 
-        StyledText { anchors.centerIn: parent; color: _.color; text: "\uea6d" }
+        StyledText { customX: parent.width / 2; customY: parent.height / 2; color: _.color; text: "\uea6d" }
     }
 
     Button {
@@ -35,6 +35,6 @@ StyledTextField {
 
         onClicked: parent.text = ""
 
-        StyledText { anchors.centerIn: parent; color: _.color; text: "\uea76" }
+        StyledText { customX: parent.width / 2; customY: parent.height / 2; color: _.color; text: "\uea76" }
     }
 }

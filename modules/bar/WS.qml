@@ -16,9 +16,6 @@ Panel {
 
     Clip {
 
-        anchors.fill: parent
-        anchors.margins: _.space
-
         Workspaces {
             id: _workspaces
             bar: _

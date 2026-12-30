@@ -18,9 +18,6 @@ Panel {
 
     Clip {
 
-        anchors.fill: parent
-        anchors.margins: parent.space
-
         MenuData { id: _menuData; model: _.menu; }
     }
 }

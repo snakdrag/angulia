@@ -33,13 +33,17 @@ StyledListView {
         z: -1
         anchors.fill: parent
 
-        onWheel: event => {
-        if (event.angleDelta.y > 0) parent.decrementCurrentIndex();
-        else if (event.angleDelta.y < 0)
+        onWheel: event => { this.wheelAction(event); }
+
+        function wheelAction(event: WheelEvent)
         {
-            parent.incrementCurrentIndex();
+            if (event.angleDelta.y > 0) parent.decrementCurrentIndex();
+            else if (event.angleDelta.y < 0)
+            {
+                parent.incrementCurrentIndex();
+            }
+            Qt.callLater(() => { _.currentItem.modelData.activate(); })
         }
-        Qt.callLater(() => { _.currentItem.modelData.activate(); })}
     }
 
     Connections {

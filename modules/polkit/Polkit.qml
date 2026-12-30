@@ -22,9 +22,6 @@ Panel {
 
     Clip {
 
-        anchors.fill: parent
-        anchors.margins: _.space
-
         StyledTextField {
             id: _searchbar
 

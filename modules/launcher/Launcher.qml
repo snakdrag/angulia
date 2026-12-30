@@ -29,9 +29,6 @@ Panel {
 
     Clip {
 
-        anchors.fill: parent
-        anchors.margins: parent.space
-
         SearchBar {
             id: _searchbar
 
@@ -53,6 +50,7 @@ Panel {
         Clip {
 
             y: CustomPosition.countY(0, this.height, parent.height, this.anchors)
+            anchors.margins: 0
             implicitWidth: parent.width
             implicitHeight: parent.height - _.input.height - _.space
 

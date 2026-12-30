@@ -17,9 +17,6 @@ Panel {
 
     Clip {
 
-        anchors.fill: parent
-        anchors.margins: parent.space
-
         TrackedNotifications { id: _trackednotifications; anchors.fill: parent; }
     }
 }

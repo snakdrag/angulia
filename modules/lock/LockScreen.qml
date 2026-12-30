@@ -27,9 +27,6 @@ WlSessionLock {
 
                 Clip {
 
-                    anchors.fill: parent
-                    anchors.margins: parent.space
-
                     StyledTextField {
 
                         implicitWidth: parent.width

@@ -3,8 +3,8 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import "../"
 import "../components/custom"
+import "../"
 
 Singleton {
     id: _

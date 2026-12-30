@@ -7,7 +7,7 @@ CustomItem {
     readonly property StyledText topText: (_toptext)
     readonly property StyledText bottomText: (_bottomtext)
 
-    implicitWidth: parent.width - this.anchors.leftMargin - this.anchors.rightMargin
+    implicitWidth: CustomPosition.countWidth(parent.width, parent.width, this.anchors)
     implicitHeight: (
         (this.topText.text === "" || this.bottomText.text === "" ? 0: this.spacing) +
         (this.topText.text === "" ? 0: this.topText.height) +

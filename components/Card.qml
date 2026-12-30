@@ -15,7 +15,7 @@ Button {
 
     Clip {
 
-        anchors.fill: parent
+        anchors.margins: 0
 
         StyledImage { id: _image; customY: parent.height / 2; }
 
