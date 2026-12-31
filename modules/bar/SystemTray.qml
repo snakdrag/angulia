@@ -2,11 +2,19 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import "../../components"
 import "../../services" as Services
+import "../popup"
 
 StyledListView {
     id: _
 
     property Bar bar
+    readonly property var content: MenuData {
+
+        customX: _.bar?.x + _.bar?.space + _.x + _.currentItem?.x + _.currentItem?.width / 2
+        customY: _.bar?.y + _.bar?.space + _.y + _.currentItem?.y + _.currentItem?.height / 2
+
+        menu: _.currentItem?.modelData?.menu ?? null
+    }
 
     iconSize: 24
 
@@ -26,6 +34,7 @@ StyledListView {
     delegate: Item {
 
         required property var modelData
+        required property int index
 
         implicitWidth: _.card.width
         implicitHeight: _.card.height
@@ -49,15 +58,12 @@ StyledListView {
 
             function clickAction(mouse: MouseEvent): void
             {
+                _.currentIndex = parent.index;
                 if (mouse.button === Qt.LeftButton)
                     parent.modelData.activate();
                 if (mouse.button === Qt.RightButton)
                 {
-                    ShellState.popupCall(
-                        _.bar?.x + _.x + parent.x + parent.width / 2 + _.space,
-                        _.bar?.y + _.y + parent.y + parent.height / 2 + _.space,
-                        parent.modelData.menu
-                    );
+                    Qt.callLater(() => { ShellState.callPopup(_.content); })
                 }
                 if (mouse.button === Qt.MiddleButton)
                     parent.modelData.secondaryActivate();

@@ -4,13 +4,21 @@ import Quickshell
 import "../../components"
 
 Button {
+    id: _
 
     property Bar bar
+    readonly property var content: Calendar {
+
+        customX: _.bar?.x + _.bar?.space + _.width / 2
+        customY: _.bar?.y + _.bar?.space + _.height / 2
+    }
 
     implicitWidth: 300
     implicitHeight: 40
 
     background.color: "transparent"
+
+    onClicked: ShellState.callPopup(this.content)
 
     StyledText {
 

@@ -18,6 +18,7 @@ Singleton {
     }
     readonly property string wallpaperFile: (Settings.wallpaperFile)
     readonly property string currentWallpaper: (Settings.wallpaper)
+    readonly property bool enableBackground: (Settings.enableBackground)
 
     function changeWallpaper(wallpaper: string): void
     {

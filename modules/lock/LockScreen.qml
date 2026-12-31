@@ -13,6 +13,8 @@ WlSessionLock {
 
     WlSessionLockSurface {
 
+        color: "#000000"
+
         Background {}
         Drawer {
 
@@ -20,14 +22,14 @@ WlSessionLock {
             ScreenEdge { customX: 0; anchors.leftMargin: this.minusMargin; implicitHeight: parent.height; }
             ScreenEdge { customX: parent.width; anchors.rightMargin: this.minusMargin; implicitHeight: parent.height; }
             ScreenEdge { customY: parent.height; anchors.bottomMargin: this.minusMargin; implicitWidth: parent.width; }
-            Bar { customX: parent.width / 2; customY: 0; module: Clock {} }
-            Bar { customX: parent.width; customY: 0; module: Battery {} }
+            Bar { customX: parent.width / 2; customY: 0; content: Clock {} }
+            Bar { customX: parent.width; customY: 0; content: Battery {} }
             Bar {
 
                 customX: parent.width / 2
                 customY: parent.height
 
-                module: StyledTextField {
+                content: StyledTextField {
 
                     implicitWidth: 300
                     implicitHeight: 30

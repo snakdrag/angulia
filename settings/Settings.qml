@@ -8,6 +8,7 @@ Singleton {
     readonly property var data: (_adapter)
     readonly property var colors: (Colors)
     readonly property var font: (this.data.font)
+    readonly property bool enableBackground: (this.data.enableBackground)
     readonly property real opacity: (this.data.opacity)
     readonly property real radius: (this.data.radius)
     readonly property real space: (this.data.space)
@@ -40,6 +41,7 @@ Singleton {
             property real opacity: (1)
             property real space: (10)
             property real edge: (10)
+            property bool enableBackground: (true)
         }
     }
 }

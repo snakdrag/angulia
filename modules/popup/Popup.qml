@@ -2,19 +2,18 @@ pragma ComponentBehavior: Bound
 import "../../components"
 
 Panel {
-    id: _
 
-    readonly property var menu: (ShellState.popupMenu || ShellState.menuData)
+    readonly property var content: (ShellState.popupContent)
 
     z: 1
-    customX: ShellState.popupCustomX
-    customY: ShellState.popupCustomY
-    implicitWidth: this.space * 2 + _menuData.implicitWidth
-    implicitHeight: this.space * 2 + _menuData.implicitHeight
+    customX: this.content?.customX ?? 0
+    customY: this.content?.customY ?? 0
+    implicitWidth: this.space * 2 + this.content?.implicitWidth
+    implicitHeight: this.space * 2 + this.content?.implicitHeight
 
     exclusiveZoneIgnore: false
 
-    visible: _menuData.count > 0 && ShellState.popupShow
+    visible: this.content?.implicitWidth > 0 && this.content?.implicitHeight > 0 && ShellState.popupShow
 
-    Clip { MenuData { id: _menuData; model: _.menu; } }
+    Clip { children: [parent.content] }
 }

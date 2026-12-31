@@ -6,16 +6,24 @@ import "../../components"
 StyledListView {
     id: _
 
+    property QtObject menu
+
     implicitWidth: this.card.width
     implicitHeight: this.contentHeight
 
+    x: 0
+    y: 0
+
     card.width: 360
+    card.height: 20
 
     iconSize: 20
 
     spacing: this.space / 3
 
     highlight: null
+
+    model: _menu.children
 
     delegate: Item {
 
@@ -49,5 +57,6 @@ StyledListView {
             onClicked: { parent.modelData.triggered();}
         }
     }
+    QsMenuOpener { id: _menu; menu: _.menu; }
 }
 

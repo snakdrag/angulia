@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import QtQuick.Layouts
 import Quickshell
 import "modules/lock"
 import "modules/drawer"
@@ -29,10 +30,23 @@ ShellRoot {
             ScreenEdge { customX: 0; anchors.leftMargin: this.minusMargin; implicitHeight: parent.height; }
             ScreenEdge { customX: parent.width; anchors.rightMargin: this.minusMargin; implicitHeight: parent.height; }
             ScreenEdge { customY: parent.height; anchors.bottomMargin: this.minusMargin; implicitWidth: parent.width; }
-            Bar { customX: parent.width / 2; customY: 0; module: Clock {} }
-            Bar { customX: 0; customY: 0; module: Workspaces {} }
-            Bar { customX: parent.width; anchors.rightMargin: _battery.width - this.space * 1.5; customY: 0; module: SystemTray {} }
-            Bar { id: _battery; customX: parent.width; customY: 0; module: Battery {} }
+            Bar { customX: parent.width / 2; customY: 0; content: Clock {} }
+            Bar { customX: 0; customY: 0; content: Workspaces {} }
+            Bar {
+
+                customX: parent.width;
+                customY: 0;
+                content: RowLayout {
+
+                    property Bar bar
+
+                    spacing: 5
+
+                    SystemTray { bar: parent.bar; }
+                    Battery { bar: parent.bar; }
+                }
+
+            }
             Popup {}
             Polkit {}
             Launcher {}

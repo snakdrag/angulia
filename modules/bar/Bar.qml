@@ -3,17 +3,16 @@ import QtQuick
 import "../../components"
 
 Panel {
-    id: _
 
     property int orientation: (ListView.Horizontal)
-    required property var module
+    required property var content
 
-    implicitWidth: this.space * 2 + this.module.implicitWidth
-    implicitHeight: this.space * 2 + this.module.implicitHeight
+    implicitWidth: this.space * 2 + this.content.implicitWidth
+    implicitHeight: this.space * 2 + this.content.implicitHeight
 
-    onModuleChanged: this.module.bar = _
+    onContentChanged: if (this.content.bar !== undefined) this.content.bar = this;
 
-    visible: this.module.implicitWidth > 0 && this.module.implicitHeight > 0
+    visible: this.content.implicitWidth > 0 && this.content.implicitHeight > 0
 
-    Clip { Component.onCompleted: this.children = [_.module]; }
+    Clip { children: [parent.content]; }
 }

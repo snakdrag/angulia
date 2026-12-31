@@ -6,7 +6,7 @@ import "../../components"
 Panel {
     id: _
 
-    customX: parent.width / 2
+    customX: parent.width
     customY: 0
     implicitWidth: this.space * 2 + _trackednotifications.implicitWidth
     implicitHeight: this.space * 2 + _trackednotifications.implicitHeight

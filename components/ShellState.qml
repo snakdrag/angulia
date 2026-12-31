@@ -9,17 +9,12 @@ import "../settings"
 Singleton {
     id: _
 
+    property bool lock: (false)
     property bool launcherShow: (false)
     property bool popupShow: (false)
-    property QtObject menu
-    property real popupCustomX: (0)
-    property real popupCustomY: (0)
-    property bool lock: (false)
-    readonly property var menuData: (_menu.children)
+    property var popupContent: (null)
     readonly property bool keyboardFocus: (this.launcherShow || this.popupShow || Services.Polkit.isActive)
     readonly property bool inputLock: (Services.Pam.lock)
-
-    QsMenuOpener { id: _menu; menu: _.menu }
 
     Connections {
         target: Services.Pam
@@ -51,16 +46,14 @@ Singleton {
         }
     }
 
-    function popupCall(x: real, y: real, data: QtObject): void
+    function callPopup(content: var): void
     {
-        this.popupCustomX = x;
-        this.popupCustomY = y;
-        this.menu = data;
+        if (this.lock) return;
+        this.popupContent = content;
         this.popupShow = true;
     }
     function close(): void
     {
-        this.menu = null;
         this.launcherShow = false;
         this.popupShow = false;
     }

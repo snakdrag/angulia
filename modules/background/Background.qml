@@ -9,6 +9,8 @@ Panel {
 
     anchors.fill: parent
 
+    visible: Services.Wallpapers.enableBackground
+
     Button {
 
         anchors.fill: parent
