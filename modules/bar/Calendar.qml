@@ -56,9 +56,9 @@ Button {
 
     Button {
 
-        customX: parent.width / 6
+        customX: 0
         customY: 0
-        implicitWidth: parent.width / 6
+        implicitWidth: parent.width / 7
         implicitHeight: _title.height
 
         background.color: "transparent"
@@ -70,9 +70,9 @@ Button {
 
     Button {
 
-        customX: parent.width / 6 * 5
+        customX: parent.width
         customY: 0
-        implicitWidth: parent.width / 6
+        implicitWidth: parent.width / 7
         implicitHeight: _title.height
 
         background.color: "transparent"

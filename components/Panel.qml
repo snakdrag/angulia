@@ -18,14 +18,7 @@ CustomItem {
     readonly property bool isRight: (!this._top && !this._bottom && this._right)
     readonly property bool isBottom: (!this._left && !this._right && this._bottom)
     readonly property Region region: Region {
-        x: _.x
-        y: _.y
-        width: _.width
-        height: _.height
-        topLeftRadius: _._top || _._left ? 0: Settings.radius + _.space
-        topRightRadius: _._top || _._right ? 0: Settings.radius + _.space
-        bottomLeftRadius: _._left || _._bottom ? 0: Settings.radius + _.space
-        bottomRightRadius: _._right || _._bottom ? 0: Settings.radius + _.space
+        x: _.x; y: _.y; width: _.width; height: _.height; radius: Settings.radius + _.space
     }
 
     anchors.topMargin: this.exclusiveZoneIgnore ? this.anchors.margins: ExclusiveZones.top
