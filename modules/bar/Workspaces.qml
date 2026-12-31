@@ -8,7 +8,7 @@ import "../../settings"
 StyledListView {
     id: _
 
-    required property Panel bar
+    property Bar bar
 
     iconSize: 24
 
@@ -19,7 +19,7 @@ StyledListView {
 
     interactive: false
 
-    orientation: this.bar.orientation
+    orientation: this.bar?.orientation
 
     values: Services.DesktopEnvironment.workspaces
 
@@ -38,9 +38,9 @@ StyledListView {
         function wheelAction(event: WheelEvent)
         {
             if (event.angleDelta.y > 0) Qt.callLater(
-            () =>{parent.itemAtIndex(parent.currentIndex - 1).modelData.activate();});
+            () =>{parent.itemAtIndex(parent.currentIndex - 1)?.modelData.activate();});
             if (event.angleDelta.y < 0) Qt.callLater(
-            () =>{parent.itemAtIndex(parent.currentIndex + 1).modelData.activate();});
+            () =>{parent.itemAtIndex(parent.currentIndex + 1)?.modelData.activate();});
         }
     }
 

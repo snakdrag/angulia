@@ -6,38 +6,12 @@ Panel {
     id: _
 
     property int orientation: (ListView.Horizontal)
+    required property var module
 
-    customX: parent.width / 2
-    customY: 0
-    implicitWidth: 600
-    implicitHeight: 60
+    implicitWidth: this.space * 2 + this.module.implicitWidth
+    implicitHeight: this.space * 2 + this.module.implicitHeight
 
-    Clip {
+    onModuleChanged: this.module.bar = _
 
-        Workspaces {
-
-            customX: 0
-            customY: parent.height / 2
-
-            bar: _
-
-            visible: !ShellState.lock
-        }
-        Clock {
-
-            customX: parent.width / 2
-            customY: parent.height / 2
-
-            bar: _
-        }
-        SystemTray {
-
-            customX: parent.width
-            customY: parent.height / 2
-
-            bar: _
-
-            visible: !ShellState.lock
-        }
-    }
+    Clip { Component.onCompleted: this.children = [_.module]; }
 }

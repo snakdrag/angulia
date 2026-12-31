@@ -6,7 +6,7 @@ import "../../services" as Services
 StyledListView {
     id: _
 
-    required property Panel bar
+    property Bar bar
 
     iconSize: 24
 
@@ -17,7 +17,7 @@ StyledListView {
 
     maxShowNum: 5
 
-    orientation: this.bar.orientation
+    orientation: this.bar?.orientation
 
     model: Services.SystemTray.items
 
@@ -54,8 +54,8 @@ StyledListView {
                 if (mouse.button === Qt.RightButton)
                 {
                     ShellState.popupCall(
-                        _.bar.x + _.x + parent.x + parent.width / 2 + _.space,
-                        _.bar.y + _.y + parent.y + parent.height / 2 + _.space,
+                        _.bar?.x + _.x + parent.x + parent.width / 2 + _.space,
+                        _.bar?.y + _.y + parent.y + parent.height / 2 + _.space,
                         parent.modelData.menu
                     );
                 }

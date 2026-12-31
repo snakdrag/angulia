@@ -4,9 +4,8 @@ import Quickshell
 import "../../components"
 
 Button {
-    id: _
 
-    required property Panel bar
+    property Bar bar
 
     implicitWidth: 300
     implicitHeight: 40

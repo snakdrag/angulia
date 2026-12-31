@@ -8,7 +8,6 @@ import "../drawer"
 import "../bar"
 
 WlSessionLock {
-    id: _
 
     locked: ShellState.lock
 
@@ -17,27 +16,27 @@ WlSessionLock {
         Background {}
         Drawer {
 
-            Bar {}
-            Panel {
+            ScreenEdge { customY: 0; anchors.topMargin: this.minusMargin; implicitWidth: parent.width; }
+            ScreenEdge { customX: 0; anchors.leftMargin: this.minusMargin; implicitHeight: parent.height; }
+            ScreenEdge { customX: parent.width; anchors.rightMargin: this.minusMargin; implicitHeight: parent.height; }
+            ScreenEdge { customY: parent.height; anchors.bottomMargin: this.minusMargin; implicitWidth: parent.width; }
+            Bar { customX: parent.width / 2; customY: 0; module: Clock {} }
+            Bar { customX: parent.width; customY: 0; module: Battery {} }
+            Bar {
 
                 customX: parent.width / 2
                 customY: parent.height
-                implicitWidth: 300
-                implicitHeight: 50
 
-                Clip {
+                module: StyledTextField {
 
-                    StyledTextField {
+                    implicitWidth: 300
+                    implicitHeight: 30
 
-                        implicitWidth: parent.width
-                        implicitHeight: parent.height
+                    echoMode: TextInput.Password
+                    enabled: !ShellState.inputLock
 
-                        echoMode: TextInput.Password
-                        enabled: !ShellState.inputLock
-
-                        Keys.onReturnPressed: { Services.Pam.submit(this.text); this.text = ""; }
-                        Keys.onEscapePressed: this.text = ""
-                    }
+                    Keys.onReturnPressed: { Services.Pam.submit(this.text); this.text = ""; }
+                    Keys.onEscapePressed: this.text = ""
                 }
             }
         }

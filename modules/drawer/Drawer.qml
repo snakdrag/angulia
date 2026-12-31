@@ -4,12 +4,10 @@ import QtQuick.Shapes
 import Quickshell
 import "../../components"
 import "../../settings"
-import "../popup"
 
 Item {
     id: _
 
-    property real edge: (Settings.edge)
     property real radius: (Settings.radius > 0 ? Settings.radius + Settings.space: 0)
     property real surfaceOpacity: (Settings.opacity)
     property color surfaceColor: (Settings.colors.surface)
@@ -23,25 +21,6 @@ Item {
     }
 
     anchors.fill: parent
-
-    component ScreenEdge:
-    Panel {
-
-        property real minusMargin: (-5)
-
-        customX: parent.width / 2
-        customY: parent.height / 2
-        anchors.margins: this.minusMargin * 2
-        implicitWidth: _.edge - this.minusMargin
-        implicitHeight: _.edge - this.minusMargin
-    }
-
-    ScreenEdge { customY: 0; anchors.topMargin: this.minusMargin; implicitWidth: parent.width; }
-    ScreenEdge { customX: 0; anchors.leftMargin: this.minusMargin; implicitHeight: parent.height; }
-    ScreenEdge { customX: parent.width; anchors.rightMargin: this.minusMargin; implicitHeight: parent.height; }
-    ScreenEdge { customY: parent.height; anchors.bottomMargin: this.minusMargin; implicitWidth: parent.width; }
-
-    Popup {}
 
     Item {
 
