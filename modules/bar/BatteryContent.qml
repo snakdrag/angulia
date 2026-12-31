@@ -50,6 +50,8 @@ StyledListView {
 
             background.color: "transparent"
 
+            highlight.opacity: 0
+
             onClicked: Services.PowerProfiles.changePowerProfile(parent.modelData)
         }
 
@@ -77,6 +79,7 @@ StyledListView {
 
                 customX: parent.width / 2
                 customY: parent.height
+
                 text: PowerProfile.toString(_card.modelData)
             }
         }
