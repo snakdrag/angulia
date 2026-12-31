@@ -8,49 +8,31 @@ import "../../components"
 Button {
 
     property Bar bar
-    readonly property var batteryIcon: ({
-        "0": "\udb80\udc8e",
-        "1": "\udb80\udc7a",
-        "2": "\udb80\udc7b",
-        "3": "\udb80\udc7c",
-        "4": "\udb80\udc7d",
-        "5": "\udb80\udc7e",
-        "6": "\udb80\udc7f",
-        "7": "\udb80\udc80",
-        "8": "\udb80\udc81",
-        "9": "\udb80\udc82",
-        "10": "\udb80\udc79",
-        "c0": "\udb82\udc9f",
-        "c1": "\udb82\udc9c",
-        "c2": "\udb80\udc86",
-        "c3": "\udb80\udc87",
-        "c4": "\udb80\udc88",
-        "c5": "\udb82\udc9d",
-        "c6": "\udb80\udc89",
-        "c7": "\udb82\udc9e",
-        "c8": "\udb80\udc8a",
-        "c9": "\udb80\udc8b",
-        "c10": "\udb80\udc85",
-    })
     readonly property bool isCharging: (
         Services.UPower.displayDevice.state === UPowerDeviceState.Charging ||
         Services.UPower.displayDevice.state === UPowerDeviceState.FullyCharged
     )
+    readonly property string batteryIconName: {
+        let level = "empty"
+        if (Services.UPower.displayDevice.percentage >= 0.1) level = "caution";
+        if (Services.UPower.displayDevice.percentage >= 0.3) level = "low";
+        if (Services.UPower.displayDevice.percentage >= 0.6) level = "good";
+        if (Services.UPower.displayDevice.percentage >= 0.9) level = "full";
+        return "battery-" + level + (this.isCharging ? "-charging" : "")
+    }
 
     implicitWidth: 40
     implicitHeight: 40
 
     background.color: "transparent"
 
-    StyledText {
+    StyledImage {
 
         customX: parent.width / 2
         customY: parent.height / 2
+        anchors.margins: 0
+        implicitSize: 24
 
-        font.pixelSize: 24
-        text: parent.batteryIcon[
-            (parent.isCharging ? "c": "") +
-            String(Math.floor(Services.UPower.displayDevice.percentage * 10))
-        ]
+        iconSource: parent.batteryIconName
     }
 }

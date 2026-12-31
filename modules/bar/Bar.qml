@@ -13,5 +13,7 @@ Panel {
 
     onModuleChanged: this.module.bar = _
 
+    visible: this.module.implicitWidth > 0 && this.module.implicitHeight > 0
+
     Clip { Component.onCompleted: this.children = [_.module]; }
 }
