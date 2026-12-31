@@ -1,14 +1,14 @@
 {
     "colorscheme": "matugen",
     "edge": 10,
-    "enableBackground": false,
+    "enableBackground": true,
     "font": {
         "family": "Inter",
         "pixelSize": 12
     },
-    "opacity": 0,
+    "opacity": 0.9,
     "radius": 15,
     "space": 10,
-    "wallpaper": "/home/snakdrag/Pictures/Wallpapers/37-1.png",
+    "wallpaper": "/home/snakdrag/Pictures/Wallpapers/37-5.png",
     "wallpaperFile": "~/Pictures/Wallpapers"
 }

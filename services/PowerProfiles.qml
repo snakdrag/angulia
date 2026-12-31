@@ -8,10 +8,10 @@ Singleton {
     // The current power profile.
     // This property may be set to change the system’s power profile,
     // however it cannot be set to Performance unless hasPerformanceProfile is true.
-    property PowerProfile profile: (PowerProfiles.profile)
+    property int profile: (PowerProfiles.profile)
 
     // If power-profiles-daemon detects degraded system performance, the reason for the degradation will be present here.
-    readonly property PerformanceDegradationReason degradationReason: (PowerProfiles.degradationReason)
+    readonly property int degradationReason: (PowerProfiles.degradationReason)
 
     // If the system has a performance profile.
     // If this property is false, your system does not have a performance profile known to power-profiles-daemon.

@@ -17,7 +17,10 @@ Item {
         width: ShellState.keyboardFocus ? _.width: 0
         height: ShellState.keyboardFocus ? _.height: 0
 
-        regions: _.children.map(p => p?.region).filter(Boolean)
+        regions: _.children.map(p => p?.region).filter(Boolean);
+    }
+    readonly property Region blurRegion: Region {
+        regions: _.children.map(p => p?.region).filter(Boolean);
     }
 
     anchors.fill: parent

@@ -6,6 +6,7 @@ import "../../services" as Services
 import "../../components"
 
 Button {
+    id: _
 
     property Bar bar
     readonly property bool isCharging: (
@@ -20,11 +21,20 @@ Button {
         if (Services.UPower.displayDevice.percentage >= 0.9) level = "full";
         return "battery-" + level + (this.isCharging ? "-charging" : "")
     }
+    readonly property var content: BatteryContent {
+
+        customX: _.bar?.x + _.bar?.space + _.x + _.width / 2
+        customY: _.bar?.y + _.bar?.space + _.y + _.height / 2
+
+        bar: _.bar
+    }
 
     implicitWidth: 40
     implicitHeight: 40
 
     background.color: "transparent"
+
+    onClicked: ShellState.callPopup(this.content)
 
     StyledImage {
 

@@ -15,11 +15,11 @@ StyledListView {
     card.width: 40
     card.height: 40
 
-    maxShowNum: 10
+    maxShowNum: 5
 
     interactive: false
 
-    orientation: this.bar?.orientation
+    orientation: this.bar?.orientation ?? ListView.Vertical
 
     values: Services.DesktopEnvironment.workspaces
 

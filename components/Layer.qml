@@ -8,6 +8,7 @@ PanelWindow {
 
     property bool keyboardFocus: (false)
     property int layer: (this.wlrLayer.Bottom)
+    property Region blurRegion: Region { }
     readonly property var wlrLayer: (
     {
         Overlay: WlrLayer.Overlay,
@@ -25,7 +26,9 @@ PanelWindow {
 
     exclusionMode: ExclusionMode.Ignore
 
-    mask: Region { regions: _.contentItem.children.map(m => m?.region).filter(Boolean); }
+    mask: Region {}
+
+    BackgroundEffect.blurRegion: this.blurRegion
 
     WlrLayershell.keyboardFocus: this.keyboardFocus ? WlrKeyboardFocus.Exclusive: WlrKeyboardFocus.None
     WlrLayershell.layer: this.layer

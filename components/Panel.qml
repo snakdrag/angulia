@@ -22,7 +22,10 @@ CustomItem {
         y: _.y
         width: _.width
         height: _.height
-        radius: Settings.radius + _.space
+        topLeftRadius: _._top || _._left ? 0: Settings.radius + _.space
+        topRightRadius: _._top || _._right ? 0: Settings.radius + _.space
+        bottomLeftRadius: _._left || _._bottom ? 0: Settings.radius + _.space
+        bottomRightRadius: _._right || _._bottom ? 0: Settings.radius + _.space
     }
 
     anchors.topMargin: this.exclusiveZoneIgnore ? this.anchors.margins: ExclusiveZones.top

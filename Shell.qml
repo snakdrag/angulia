@@ -23,6 +23,8 @@ ShellRoot {
     Layer {
         layer: this.wlrLayer.Top
         keyboardFocus: ShellState.keyboardFocus
+        mask: _drawer.region
+        blurRegion: _drawer.blurRegion
         Drawer {
             id: _drawer
 

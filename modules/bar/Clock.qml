@@ -9,8 +9,8 @@ Button {
     property Bar bar
     readonly property var content: Calendar {
 
-        customX: _.bar?.x + _.bar?.space + _.width / 2
-        customY: _.bar?.y + _.bar?.space + _.height / 2
+        customX: _.bar?.x + _.bar?.space + _.x + _.width / 2
+        customY: _.bar?.y + _.bar?.space + _.y + _.height / 2
     }
 
     implicitWidth: 300
