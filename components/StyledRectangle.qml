@@ -5,7 +5,7 @@ import "../settings"
 
 CustomRectangle {
 
-    color: Settings.colors.surface
+    color: Settings.colors.on_surface
 
     radius: Settings.radius
 

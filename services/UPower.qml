@@ -17,4 +17,15 @@ Singleton {
     // All connected UPower devices.
     // ObjectModel<UPowerDevice>
     readonly property ObjectModel devices: (UPower.devices)
+
+
+    readonly property bool isCharging: (
+        this.displayDevice.state === UPowerDeviceState.Charging ||
+        this.displayDevice.state === UPowerDeviceState.FullyCharged
+    )
+    readonly property string batteryIconName: (
+        "battery-" +
+        String(Math.floor(Math.min(this.displayDevice.percentage * 10 + 1, 10)) * 10).padStart(3, "0") +
+        (this.isCharging ? "-charging" : "")
+    )
 }

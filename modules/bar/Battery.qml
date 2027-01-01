@@ -9,18 +9,6 @@ Button {
     id: _
 
     property Bar bar
-    readonly property bool isCharging: (
-        Services.UPower.displayDevice.state === UPowerDeviceState.Charging ||
-        Services.UPower.displayDevice.state === UPowerDeviceState.FullyCharged
-    )
-    readonly property string batteryIconName: {
-        let level = "empty"
-        if (Services.UPower.displayDevice.percentage >= 0.1) level = "caution";
-        if (Services.UPower.displayDevice.percentage >= 0.3) level = "low";
-        if (Services.UPower.displayDevice.percentage >= 0.6) level = "good";
-        if (Services.UPower.displayDevice.percentage >= 0.9) level = "full";
-        return "battery-" + level + (this.isCharging ? "-charging" : "")
-    }
     readonly property var content: BatteryContent {
 
         customX: _.bar?.x + _.bar?.space + _.x + _.width / 2
@@ -43,6 +31,12 @@ Button {
         anchors.margins: 0
         implicitSize: 24
 
-        iconSource: parent.batteryIconName
+        iconSource: {
+            let profile = ""
+            // if (Services.PowerProfiles.profile === PowerProfile.Balanced) profile = "-profile-balanced"
+            if (Services.PowerProfiles.profile === PowerProfile.PowerSaver) profile = "-profile-powersave"
+            if (Services.PowerProfiles.profile === PowerProfile.Performance) profile = "-profile-performance"
+            return Services.UPower.batteryIconName + profile + "-symbolic"
+        }
     }
 }

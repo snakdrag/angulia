@@ -4,84 +4,142 @@ import Quickshell
 import Quickshell.Services.UPower
 import "../../services" as Services
 import "../../components"
-import "../../components/custom"
 
-StyledListView {
+Button {
     id: _
 
     property Bar bar
-    function getPowerprofileIconName(prowerprofile: int): string
-    {
-        if (prowerprofile === PowerProfile.PowerSaver) return "power-profile-power-saver-symbolic";
-        if (prowerprofile === PowerProfile.Balanced) return "power-profile-balanced-symbolic";
-        if (prowerprofile === PowerProfile.Performance) return "power-profile-performance-symbolic";
+    property real iconSize: (24)
+    property real widgetHeight: (40)
+    property real space: (10)
+
+    implicitWidth: 300
+    implicitHeight: this.widgetHeight * 5
+
+    cursorShape: Qt.ArrowCursor
+
+    background.color: "transparent"
+
+    highlight.opacity: 0
+
+    StyledImage {
+
+        customX: 0
+        customY: parent.widgetHeight / 2
+        implicitSize: _.iconSize
+
+        iconSource: _.getPowerprofileIconName(PowerProfile.PowerSaver)
+    }
+    StyledText {
+
+        customX: parent.width / 2
+        customY: parent.widgetHeight / 2
+
+        text: PowerProfile.toString(Services.PowerProfiles.profile)
     }
 
-    iconSize: 24
+    StyledImage {
 
-    card.width: 80
-    card.height: 60
+        customX: parent.width
+        customY: parent.widgetHeight / 2
+        implicitSize: _.iconSize
 
-    maxShowNum: 5
+        iconSource: _.getPowerprofileIconName(PowerProfile.Performance)
+    }
+    StyledSlider {
 
-    interactive: false
+        customX: parent.width / 2
+        customY: parent.widgetHeight * 1.5
+        implicitWidth: parent.width - parent.widgetHeight + this.handleSize.width
+        implicitHeight: parent.widgetHeight / 2
 
-    orientation: this.bar?.orientation ?? ListView.Vertical
+        from: 0
+        to: 2
+        value: Services.PowerProfiles.profile
 
-    values: [
-        PowerProfile.PowerSaver,
-        PowerProfile.Balanced,
-        PowerProfile.Performance,
-    ]
+        stepSize: 1
 
-    currentIndex: Services.PowerProfiles.profile
+        onMoved: Services.PowerProfiles.changePowerProfile(this.value)
+    }
 
-    delegate: Item {
-        id: _card
+    StyledImage {
 
-        required property var modelData
+        customX: 0
+        customY: parent.widgetHeight * 2.5
+        implicitSize: _.iconSize
 
-        implicitWidth: _.card.width
-        implicitHeight: _.card.height
-
-        Button {
-
-            anchors.fill: parent
-
-            background.color: "transparent"
-
-            highlight.opacity: 0
-
-            onClicked: Services.PowerProfiles.changePowerProfile(parent.modelData)
+        iconSource: {
+            let profile = ""
+            // if (Services.PowerProfiles.profile === PowerProfile.Balanced) profile = "-profile-balanced"
+            if (Services.PowerProfiles.profile === PowerProfile.PowerSaver) profile = "-profile-powersave"
+            if (Services.PowerProfiles.profile === PowerProfile.Performance) profile = "-profile-performance"
+            return Services.UPower.batteryIconName + profile + "-symbolic"
         }
+    }
+    StyledText {
 
-        CustomItem {
+        customX: parent.width
+        customY: parent.widgetHeight * 2.5
+        anchors.margins: parent.space
 
-            customX: parent.width / 2
-            customY: parent.height / 2
+        text: Services.UPower.displayDevice.percentage * 100 + "%"
+    }
+    StyledSlider {
 
-            implicitWidth: parent.width
-            implicitHeight: _image.height + _text.height + _.spacing
+        customX: parent.width / 2
+        customY: parent.widgetHeight * 3.5
+        implicitWidth: parent.width - parent.widgetHeight + this.handleSize.width
+        implicitHeight: parent.widgetHeight / 2
 
-            StyledImage {
-                id: _image
+        handleColor: "transparent"
 
-                customX: parent.width / 2
-                customY: 0
-                anchors.margins: 0
-                implicitSize: _.iconSize
+        enabled: false
 
-                iconSource: _.getPowerprofileIconName(_card.modelData)
-            }
+        from: 0
+        to: 100
+        value: Services.UPower.displayDevice.percentage * 100
 
-            StyledText {
-                id: _text
+        stepSize: 1
+    }
 
-                customX: parent.width / 2
-                customY: parent.height
+    StyledText {
 
-                text: PowerProfile.toString(_card.modelData)
-            }
-        }
+        customX: 0
+        customY: parent.widgetHeight * 4.5
+        anchors.margins: parent.space
+
+        text: Services.UPower.isCharging ? "Time To Full": "Time To Empty"
+    }
+    StyledText {
+
+        customX: parent.width
+        customY: parent.widgetHeight * 4.5
+        anchors.margins: parent.space
+
+        text: _.formatTime(
+            Services.UPower.isCharging ?
+            Services.UPower.displayDevice.timeToFull:
+            Services.UPower.displayDevice.timeToEmpty
+        )
+
+    }
+
+    function formatTime(seconds: int): string
+    {
+        if (seconds === 0) return "--:--:--"
+
+        const hours = Math.floor(seconds / 3600)
+        const minutes = Math.floor((seconds % 3600) / 60)
+
+        const pad = n => String(n).padStart(2, "0")
+        return `${pad(hours)}:${pad(minutes)}:${pad(seconds % 60)}`
+    }
+    function getPowerprofileIconName(prowerprofile: int): string
+    {
+        let mode = "powersave"
+        if (prowerprofile === PowerProfile.PowerSaver) mode = "powersave";
+        if (prowerprofile === PowerProfile.Balanced) mode = "balanced";
+        if (prowerprofile === PowerProfile.Performance) mode = "performance";
+        return "battery-profile-" + mode + "-symbolic"
     }
 }
