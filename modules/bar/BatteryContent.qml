@@ -54,7 +54,7 @@ Button {
         implicitHeight: parent.widgetHeight / 2
 
         from: 0
-        to: 2
+        to: Services.PowerProfiles.hasPerformanceProfile ? 2: 1
 
         value: Services.PowerProfiles.profile
 
