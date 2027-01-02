@@ -10,8 +10,6 @@ StyledListView {
 
     property Bar bar
 
-    iconSize: 24
-
     card.width: 40
     card.height: 40
 
@@ -37,10 +35,11 @@ StyledListView {
 
         function wheelAction(event: WheelEvent)
         {
-            if (event.angleDelta.y > 0) Qt.callLater(
-            () =>{parent.itemAtIndex(parent.currentIndex - 1)?.modelData.activate();});
-            if (event.angleDelta.y < 0) Qt.callLater(
-            () =>{parent.itemAtIndex(parent.currentIndex + 1)?.modelData.activate();});
+            let target;
+            if (event.angleDelta.y > 0) target = parent.itemAtIndex(parent.currentIndex - 1);
+            if (event.angleDelta.y < 0) target = parent.itemAtIndex(parent.currentIndex + 1);
+            const name = target?.modelData?.name || target?.modelData?.idx || target?.modelData.id
+            if (name) Services.DesktopEnvironment.fucusWorkspace(name);
         }
     }
 
@@ -55,13 +54,23 @@ StyledListView {
     }
 
     delegate: Item {
-        id: _card
 
         required property var modelData
 
         implicitWidth: _.card.width
         implicitHeight: _.card.height
 
-        Button { anchors.fill: parent; background.color: "transparent"; onClicked: parent.modelData.activate(); }
+        Button {
+
+            anchors.fill: parent;
+
+            background.color: "transparent";
+
+            onClicked: Services.DesktopEnvironment.fucusWorkspace(
+                parent.modelData?.name ||
+                parent.modelData?.idx ||
+                parent.modelData.id
+            );
+        }
     }
 }

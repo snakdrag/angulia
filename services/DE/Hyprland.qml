@@ -40,8 +40,8 @@ Singleton {
     // ObjectModel<HyprlandWorkspace>
     readonly property ObjectModel workspaces: (Hyprland.workspaces)
 
-    readonly property int activeWorkspaceIndex: this.workspaces.values.findIndex(ws => ws.active && ws.focused)
-
+    // Emitted for every event that comes in through the hyprland event socket (socket2).
+    // See Hyprland Wiki: IPC for a list of events.
     signal rawEvent(event: HyprlandEvent)
 
     Connections {

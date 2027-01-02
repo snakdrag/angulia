@@ -28,7 +28,7 @@ Button {
         customY: parent.widgetHeight / 2
         implicitSize: _.iconSize
 
-        iconSource: _.getPowerprofileIconName(PowerProfile.PowerSaver)
+        iconSource: "battery-profile-" + "powersave" + "-symbolic"
     }
     StyledText {
 
@@ -44,17 +44,18 @@ Button {
         customY: parent.widgetHeight / 2
         implicitSize: _.iconSize
 
-        iconSource: _.getPowerprofileIconName(PowerProfile.Performance)
+        iconSource: "battery-profile-" + "performance" + "-symbolic"
     }
     StyledSlider {
 
         customX: parent.width / 2
         customY: parent.widgetHeight * 1.5
-        implicitWidth: parent.width - parent.widgetHeight + this.handleSize.width
+        implicitWidth: parent.width - parent.space * 2 - parent.iconSize
         implicitHeight: parent.widgetHeight / 2
 
         from: 0
         to: 2
+
         value: Services.PowerProfiles.profile
 
         stepSize: 1
@@ -68,13 +69,7 @@ Button {
         customY: parent.widgetHeight * 2.5
         implicitSize: _.iconSize
 
-        iconSource: {
-            let profile = ""
-            // if (Services.PowerProfiles.profile === PowerProfile.Balanced) profile = "-profile-balanced"
-            if (Services.PowerProfiles.profile === PowerProfile.PowerSaver) profile = "-profile-powersave"
-            if (Services.PowerProfiles.profile === PowerProfile.Performance) profile = "-profile-performance"
-            return Services.UPower.batteryIconName + profile + "-symbolic"
-        }
+        iconSource: Services.UPower.batteryIconName
     }
     StyledText {
 
@@ -88,7 +83,7 @@ Button {
 
         customX: parent.width / 2
         customY: parent.widgetHeight * 3.5
-        implicitWidth: parent.width - parent.widgetHeight + this.handleSize.width
+        implicitWidth: parent.width - parent.space * 2 - parent.iconSize
         implicitHeight: parent.widgetHeight / 2
 
         handleColor: "transparent"
@@ -97,6 +92,7 @@ Button {
 
         from: 0
         to: 100
+
         value: Services.UPower.displayDevice.percentage * 100
 
         stepSize: 1
@@ -126,20 +122,10 @@ Button {
 
     function formatTime(seconds: int): string
     {
-        if (seconds === 0) return "--:--:--"
-
         const hours = Math.floor(seconds / 3600)
         const minutes = Math.floor((seconds % 3600) / 60)
 
         const pad = n => String(n).padStart(2, "0")
         return `${pad(hours)}:${pad(minutes)}:${pad(seconds % 60)}`
-    }
-    function getPowerprofileIconName(prowerprofile: int): string
-    {
-        let mode = "powersave"
-        if (prowerprofile === PowerProfile.PowerSaver) mode = "powersave";
-        if (prowerprofile === PowerProfile.Balanced) mode = "balanced";
-        if (prowerprofile === PowerProfile.Performance) mode = "performance";
-        return "battery-profile-" + mode + "-symbolic"
     }
 }

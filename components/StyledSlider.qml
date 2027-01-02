@@ -6,7 +6,7 @@ import "../settings"
 CustomSlider {
     id: _
 
-    property size handleSize: ({ width: Settings.space * 1.5, height: Settings.space * 1.5, })
+    property size handleSize: ({ width: Settings.space * 1.5, height: Settings.space, })
     property color handleColor: (Settings.colors.primary)
     property color highlightColor: (Settings.colors.primary)
 
@@ -24,8 +24,8 @@ CustomSlider {
 
     handle: StyledRectangle {
 
-        x: _.leftPadding + _.visualPosition * (_.availableWidth - width)
-        y: _.topPadding + _.availableHeight / 2 - height / 2
+        x: _.leftPadding + _.visualPosition * _.availableWidth - this.width / 2
+        y: _.topPadding + _.availableHeight / 2 - this.height / 2
         implicitWidth: handleSize.width
         implicitHeight: handleSize.height
 

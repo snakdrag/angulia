@@ -19,9 +19,19 @@ Singleton {
         this.isHyprland ? Hyprland.workspaces.values: []
     )
     readonly property int activeWorkspaceIndex: (
-        this.isNiri ? Niri.activeWorkspaceIndex:
-        this.isHyprland ? Hyprland.activeWorkspaceIndex: 0
+        this.isNiri ? this.focusedWorkspace.idx - 1:
+        this.isHyprland ? this.workspaces.findIndex(ws => ws.active && ws.focused): 0
     )
+
+    function fucusWorkspace(name: string): void
+    {
+        if (this.isNiri)
+            Niri.dispatch(["focus-workspace", name]);
+        if (this.isHyprland)
+        {
+            Hyprland.dispatch(`hl.dsp.focus({ workspace = "${name}" })`);
+        }
+    }
 
     function logout(): void
     {
